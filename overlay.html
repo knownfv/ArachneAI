@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARACHNE VOICE</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070a0f;
+        color: #eef5ff;
+        font-family: "Segoe UI", Arial, sans-serif;
+        user-select: none;
+        
+    }
+
+    .pill {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        overflow: hidden;
+
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+
+        padding: 7px 13px 7px 8px;
+
+        border: 1px solid rgba(75, 165, 255, 0.62);
+
+        background:
+            radial-gradient(
+                circle at 12% 50%,
+                rgba(0, 104, 255, 0.22),
+                transparent 34%
+            ),
+            radial-gradient(
+                circle at 90% 50%,
+                rgba(220, 25, 58, 0.17),
+                transparent 34%
+            ),
+            #070a0f;
+    }
+
+    .drag-region {
+        position: absolute;
+        inset: 0 0 0 55px;
+        z-index: 1;
+        cursor: move;
+    }
+
+    .mic {
+        position: relative;
+        z-index: 3;
+
+        width: 48px;
+        height: 48px;
+
+        border: 1px solid rgba(83, 176, 255, 0.75);
+        border-radius: 50%;
+
+        display: grid;
+        place-items: center;
+
+        background:
+            radial-gradient(
+                circle at 40% 35%,
+                rgba(69, 144, 255, 0.32),
+                rgba(12, 24, 42, 0.96) 67%
+            );
+
+        color: white;
+        font-size: 19px;
+
+        cursor: pointer;
+        outline: none;
+
+        transition:
+            transform 120ms ease,
+            border-color 120ms ease,
+            box-shadow 120ms ease;
+    }
+
+    .mic:hover {
+        transform: scale(1.04);
+    }
+
+    .mic:active {
+        transform: scale(0.96);
+    }
+
+    .mic.listening {
+        border-color: rgba(255, 70, 88, 0.95);
+        box-shadow:
+            0 0 0 3px rgba(255, 45, 72, 0.08),
+            0 0 19px rgba(255, 45, 72, 0.34);
+
+        animation: arachnePulse 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes arachnePulse {
+        from {
+            transform: scale(1);
+        }
+
+        to {
+            transform: scale(1.075);
+        }
+    }
+
+    .content {
+        position: relative;
+        z-index: 2;
+
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+
+        pointer-events: none;
+    }
+
+    .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+
+        min-width: 0;
+    }
+
+    .name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        color: #edf6ff;
+
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+    }
+
+    .status {
+        flex: 0 0 auto;
+
+        color: #8fa9c5;
+
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+    }
+
+    .status.listening {
+        color: #ff7c8c;
+    }
+
+    .status.thinking {
+        color: #86bfff;
+    }
+
+    .status.error {
+        color: #ff7c8c;
+    }
+
+    .text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        color: #ccdaea;
+
+        font-size: 11px;
+        line-height: 15px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mic,
+        .mic.listening {
+            animation: none;
+            transition: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="pill">
+
+    <div
+        class="pywebview-drag-region drag-region"
+        aria-hidden="true"
+    ></div>
+
+    <button
+        id="mic"
+        class="mic"
+        type="button"
+        title="Speak to Arachne"
+        aria-label="Speak to Arachne"
+    >
+        🎙
+    </button>
+
+    <div class="content">
+
+        <div class="top">
+
+            <div class="name">
+                ARACHNE
+            </div>
+
+            <div
+                id="status"
+                class="status"
+            >
+                READY
+            </div>
+
+        </div>
+
+        <div
+            id="text"
+            class="text"
+        >
+            Click the mic and speak.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const mic =
+    document.getElementById(
+        "mic"
+    );
+
+const statusElement =
+    document.getElementById(
+        "status"
+    );
+
+const textElement =
+    document.getElementById(
+        "text"
+    );
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+let recognition =
+    null;
+
+let listening =
+    false;
+
+let sending =
+    false;
+
+
+function setOverlayState(
+    status,
+    text
+) {
+
+    const normalizedStatus =
+        String(
+            status || "READY"
+        ).toUpperCase();
+
+    statusElement.textContent =
+        normalizedStatus;
+
+    statusElement.className =
+        "status";
+
+    if (
+        normalizedStatus ===
+        "LISTENING"
+    ) {
+
+        statusElement
+            .classList
+            .add(
+                "listening"
+            );
+
+    }
+
+    else if (
+        normalizedStatus ===
+        "THINKING" ||
+        normalizedStatus ===
+        "EXECUTING" ||
+        normalizedStatus ===
+        "PROCESSING"
+    ) {
+
+        statusElement
+            .classList
+            .add(
+                "thinking"
+            );
+
+    }
+
+    else if (
+        normalizedStatus ===
+        "ERROR"
+    ) {
+
+        statusElement
+            .classList
+            .add(
+                "error"
+            );
+
+    }
+
+
+    if (
+        text !== undefined &&
+        text !== null &&
+        String(text).trim()
+    ) {
+
+        textElement.textContent =
+            String(text);
+
+    }
+
+}
+
+
+/*
+The main arachne.html calls this through Python.
+That keeps the pill synchronized whether a command came from
+voice, the full HUD, screen control, or a local media shortcut.
+*/
+window.setArachneOverlayState =
+    function (
+        status,
+        text
+    ) {
+
+        sending =
+            String(
+                status || ""
+            ).toUpperCase() ===
+            "THINKING";
+
+        setOverlayState(
+            status,
+            text
+        );
+
+    };
+
+
+async function sendToArachne(
+    message
+) {
+
+    message =
+        String(
+            message || ""
+        ).trim();
+
+    if (
+        !message
+    ) {
+
+        return;
+
+    }
+
+
+    setOverlayState(
+        "THINKING",
+        message
+    );
+
+    sending =
+        true;
+
+
+    try {
+
+        if (
+            !window.pywebview ||
+            !window.pywebview.api ||
+            !window.pywebview.api.overlay_command
+        ) {
+
+            throw new Error(
+                "Arachne PC bridge is unavailable."
+            );
+
+        }
+
+
+        const result =
+            await window
+                .pywebview
+                .api
+                .overlay_command(
+                    message
+                );
+
+
+        if (
+            !result ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result?.message ||
+                "Arachne did not accept the command."
+            );
+
+        }
+
+        /*
+        Do NOT switch back to READY here.
+        The main Arachne HUD will update this pill when the
+        real command has finished.
+        */
+
+    }
+
+    catch (error) {
+
+        sending =
+            false;
+
+        setOverlayState(
+            "ERROR",
+            error.message
+        );
+
+    }
+
+}
+
+
+if (
+    SpeechRecognition
+) {
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        "en-US";
+
+
+    recognition.continuous =
+        false;
+
+
+    recognition.interimResults =
+        true;
+
+
+    recognition.maxAlternatives =
+        1;
+
+
+    recognition.onstart =
+        function () {
+
+            listening =
+                true;
+
+            mic
+                .classList
+                .add(
+                    "listening"
+                );
+
+            setOverlayState(
+                "LISTENING",
+                "Listening..."
+            );
+
+        };
+
+
+    recognition.onresult =
+        function (event) {
+
+            let transcript =
+                "";
+
+            let finalTranscript =
+                "";
+
+
+            for (
+                let i =
+                    event.resultIndex;
+
+                i <
+                    event.results.length;
+
+                i++
+            ) {
+
+                const spokenText =
+                    event
+                        .results[i][0]
+                        .transcript;
+
+
+                transcript +=
+                    spokenText;
+
+
+                if (
+                    event
+                        .results[i]
+                        .isFinal
+                ) {
+
+                    finalTranscript +=
+                        spokenText;
+
+                }
+
+            }
+
+
+            if (
+                transcript.trim()
+            ) {
+
+                setOverlayState(
+                    "LISTENING",
+                    transcript.trim()
+                );
+
+            }
+
+
+            if (
+                finalTranscript.trim()
+            ) {
+
+                const command =
+                    finalTranscript.trim();
+
+
+                try {
+
+                    recognition.stop();
+
+                }
+
+                catch (_) {}
+
+
+                sendToArachne(
+                    command
+                );
+
+            }
+
+        };
+
+
+    recognition.onerror =
+        function (event) {
+
+            listening =
+                false;
+
+            mic
+                .classList
+                .remove(
+                    "listening"
+                );
+
+
+            if (
+                event.error ===
+                "aborted"
+            ) {
+
+                if (
+                    !sending
+                ) {
+
+                    setOverlayState(
+                        "READY",
+                        "Click the mic and speak."
+                    );
+
+                }
+
+                return;
+
+            }
+
+
+            setOverlayState(
+                "ERROR",
+                "Voice error: " +
+                event.error
+            );
+
+        };
+
+
+    recognition.onend =
+        function () {
+
+            listening =
+                false;
+
+            mic
+                .classList
+                .remove(
+                    "listening"
+                );
+
+
+            if (
+                !sending &&
+                statusElement.textContent ===
+                "LISTENING"
+            ) {
+
+                setOverlayState(
+                    "READY",
+                    "Click the mic and speak."
+                );
+
+            }
+
+        };
+
+}
+
+else {
+
+    mic.disabled =
+        true;
+
+    setOverlayState(
+        "ERROR",
+        "Speech recognition unavailable."
+    );
+
+}
+
+
+mic.addEventListener(
+    "click",
+
+    function () {
+
+        if (
+            !recognition
+        ) {
+
+            return;
+
+        }
+
+
+        if (
+            listening
+        ) {
+
+            try {
+
+                recognition.stop();
+
+            }
+
+            catch (_) {}
+
+            return;
+
+        }
+
+
+        if (
+            sending
+        ) {
+
+            /*
+            We deliberately do not start a second command while the
+            previous one is still running.
+            */
+            return;
+
+        }
+
+
+        try {
+
+            recognition.start();
+
+        }
+
+        catch (error) {
+
+            setOverlayState(
+                "ERROR",
+                error.message
+            );
+
+        }
+
+    }
+);
+</script>
+
+</body>
+</html>

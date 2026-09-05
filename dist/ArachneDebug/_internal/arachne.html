@@ -1,0 +1,3822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Arachne AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --red: #ef233c;
+    --red-dark: #9d0208;
+
+    --blue: #1687ff;
+    --blue-dark: #003566;
+
+    --background: #02060d;
+    --panel: rgba(7, 15, 26, 0.92);
+    --border: rgba(160, 195, 230, 0.18);
+
+    --text: #ffffff;
+    --muted: #93aac5;
+
+    --green: #45ff9a;
+    --yellow: #ffd166;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(239, 35, 60, 0.22),
+            transparent 32%
+        ),
+
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(22, 135, 255, 0.25),
+            transparent 38%
+        ),
+
+        var(--background);
+
+    color: white;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+}
+
+.container {
+    width: min(1200px, 94%);
+    margin: auto;
+
+    padding: 16px 0 40px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================
+   HEADER
+========================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 18px 22px;
+
+    border-radius: 18px;
+    border: 1px solid var(--border);
+
+    background: var(--panel);
+
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.logo-icon {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--red),
+            var(--blue)
+        );
+
+    box-shadow:
+        0 0 25px rgba(239,35,60,0.25),
+        0 0 35px rgba(22,135,255,0.22);
+}
+
+.logo h1 {
+    font-size: 19px;
+
+    letter-spacing: 5px;
+}
+
+.logo p {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin-top: 4px;
+
+    letter-spacing: 2px;
+}
+
+.online {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 12px var(--green);
+}
+
+
+/* ==========================
+   DASHBOARD
+========================== */
+
+.dashboard {
+    display: grid;
+
+    grid-template-columns:
+        2fr 0.8fr;
+
+    gap: 18px;
+
+    margin-top: 18px;
+}
+
+.main-panel,
+.panel,
+.assistant {
+    background: var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    backdrop-filter:
+        blur(15px);
+}
+
+.main-panel {
+    min-height: 450px;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.main-panel::before {
+    content: "";
+
+    position: absolute;
+
+    width: 430px;
+    height: 430px;
+
+    right: -200px;
+    top: -180px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(22,135,255,0.25);
+}
+
+.main-panel::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -120px;
+    top: -110px;
+
+    border-radius: 50%;
+
+    border:
+        1px dashed
+        rgba(239,35,60,0.35);
+}
+
+.label {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+#time {
+    margin-top: 15px;
+
+    font-size:
+        clamp(60px, 10vw, 110px);
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    letter-spacing: -6px;
+}
+
+#date {
+    color: var(--muted);
+
+    letter-spacing: 2px;
+
+    margin-top: 10px;
+
+    font-size: 13px;
+}
+
+
+/* ==========================
+   CORE
+========================== */
+
+.core-section {
+    display: flex;
+    align-items: center;
+
+    gap: 30px;
+
+    margin-top: 55px;
+}
+
+.core {
+    width: 155px;
+    height: 155px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+
+    border:
+        2px solid var(--blue);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(22,135,255,0.2),
+            transparent 60%
+        );
+
+    box-shadow:
+        0 0 30px
+            rgba(22,135,255,0.25),
+
+        inset 0 0 30px
+            rgba(239,35,60,0.1);
+}
+
+.core::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        2px dashed var(--red);
+
+    border-radius: 50%;
+
+    animation:
+        rotate 9s linear infinite;
+}
+
+.core::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 30px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.25);
+
+    border-radius: 50%;
+}
+
+.core.speaking {
+    box-shadow:
+        0 0 50px
+            rgba(22,135,255,0.6),
+
+        0 0 80px
+            rgba(239,35,60,0.25);
+
+    animation:
+        corePulse 1s
+        infinite alternate;
+}
+
+@keyframes corePulse {
+
+    from {
+        transform:
+            scale(1);
+    }
+
+    to {
+        transform:
+            scale(1.05);
+    }
+}
+
+@keyframes rotate {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+.core-icon {
+    position: relative;
+
+    z-index: 3;
+
+    font-size: 45px;
+}
+
+.core-text h2 {
+    letter-spacing: 3px;
+
+    font-size: 22px;
+}
+
+.core-text p {
+    color: var(--muted);
+
+    margin-top: 10px;
+
+    line-height: 1.6;
+
+    max-width: 440px;
+}
+
+#systemStatus {
+    color: #73b5ff;
+
+    margin-top: 12px;
+
+    font-size: 13px;
+}
+
+
+/* ==========================
+   SIDE PANELS
+========================== */
+
+.side {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.panel {
+    border-radius: 18px;
+
+    padding: 20px;
+}
+
+.panel h3 {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 14px;
+}
+
+.system-row {
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 0;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-size: 13px;
+}
+
+.system-row:last-child {
+    border-bottom: none;
+}
+
+.ready {
+    color: var(--green);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+.standby {
+    color: #ff5964;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+.loading {
+    color: var(--yellow);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================
+   WEATHER
+========================== */
+
+.weather-card {
+    display: grid;
+
+    grid-template-columns:
+        auto 1fr;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.weather-icon {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 16px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 32px;
+
+    background:
+        rgba(22,135,255,0.1);
+
+    border:
+        1px solid
+        rgba(22,135,255,0.25);
+}
+
+.weather-temp {
+    font-size: 30px;
+
+    font-weight: bold;
+}
+
+.weather-condition {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.weather-details {
+    margin-top: 15px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 8px;
+}
+
+.weather-detail {
+    background:
+        rgba(255,255,255,0.035);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    padding: 9px;
+
+    font-size: 11px;
+
+    color: var(--muted);
+}
+
+.weather-detail strong {
+    color: white;
+}
+
+
+/* ==========================
+   CHAT
+========================== */
+
+.assistant {
+    margin-top: 18px;
+
+    border-radius: 22px;
+
+    padding: 20px;
+}
+
+.assistant-title {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+#response {
+    min-height: 90px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border-radius: 14px;
+
+    border-left:
+        3px solid var(--blue);
+
+    padding: 18px;
+
+    line-height: 1.6;
+
+    color: #dceaff;
+
+    white-space: pre-wrap;
+}
+
+#response strong {
+    color: white;
+}
+
+.command-area {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+#commandInput {
+    flex: 1;
+
+    min-width: 0;
+
+    background: #050a13;
+
+    color: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+#commandInput:focus {
+    border-color: var(--blue);
+
+    box-shadow:
+        0 0 0 2px
+        rgba(22,135,255,0.15);
+}
+
+button {
+    min-height: 48px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 0 18px;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform:
+        translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+#sendButton {
+    background:
+        linear-gradient(
+            135deg,
+            var(--red),
+            var(--red-dark)
+        );
+}
+
+#voiceButton {
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue-dark)
+        );
+}
+
+#stopButton {
+    background:
+        rgba(255,255,255,0.08);
+
+    border:
+        1px solid var(--border);
+}
+
+.listening {
+    background:
+        var(--red) !important;
+
+    animation:
+        listeningPulse
+        0.8s infinite alternate;
+}
+
+@keyframes listeningPulse {
+
+    from {
+        box-shadow:
+            0 0 5px var(--red);
+    }
+
+    to {
+        box-shadow:
+            0 0 30px var(--red);
+    }
+}
+
+.quick-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 12px;
+}
+
+.quick-actions button {
+    min-height: 40px;
+
+    background:
+        transparent;
+
+    border:
+        1px solid var(--border);
+
+    color: #bed3ee;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.quick-actions button:hover {
+    border-color: var(--blue);
+
+    background:
+        rgba(22,135,255,0.08);
+}
+
+.user-message {
+    color: #ff9ca5;
+}
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 850px) {
+
+    .dashboard {
+        grid-template-columns:
+            1fr;
+    }
+
+    .core-section {
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+
+    .command-area {
+        flex-wrap: wrap;
+    }
+
+    #commandInput {
+        flex-basis: 100%;
+    }
+
+    #sendButton,
+    #voiceButton,
+    #stopButton {
+        flex: 1;
+    }
+}
+
+@media (max-width: 500px) {
+
+    header {
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+
+    .main-panel {
+        padding: 20px;
+    }
+
+    .core {
+        width: 125px;
+        height: 125px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<header>
+
+<div class="logo">
+
+    <div class="logo-icon">
+        🕷️
+    </div>
+
+    <div>
+
+        <h1>
+            ARACHNE
+        </h1>
+
+        <p>
+            PERSONAL AI SYSTEM
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="online">
+
+    <div class="online-dot"></div>
+
+    AI CORE ONLINE
+
+</div>
+
+</header>
+
+
+
+<div class="dashboard">
+
+
+<section class="main-panel">
+
+<div class="label">
+
+    LOCAL SYSTEM // HOME MODE
+
+</div>
+
+
+<div id="time">
+
+    00:00
+
+</div>
+
+
+<div id="date">
+
+    LOADING
+
+</div>
+
+
+
+<div class="core-section">
+
+
+<div
+    class="core"
+    id="arachneCore"
+>
+
+    <div class="core-icon">
+
+        🕷️
+
+    </div>
+
+</div>
+
+
+
+<div class="core-text">
+
+
+<h2>
+
+    ARACHNE CORE
+
+</h2>
+
+
+<p>
+
+    Personal AI assistant connected
+    through n8n.
+
+    Type or speak naturally to
+    communicate with the system.
+
+</p>
+
+
+<div id="systemStatus">
+
+    Initializing systems...
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+<aside class="side">
+
+
+
+<div class="panel">
+
+<h3>
+
+    SYSTEM STATUS
+
+</h3>
+
+
+<div class="system-row">
+
+    <span>
+        🧠 AI CORE
+    </span>
+
+    <span class="ready">
+        ONLINE
+    </span>
+
+</div>
+
+
+<div class="system-row">
+
+    <span>
+        ⚙️ N8N
+    </span>
+
+    <span
+        id="n8nStatus"
+        class="ready"
+    >
+        READY
+    </span>
+
+</div>
+
+
+<div class="system-row">
+
+    <span>
+        🌦 WEATHER
+    </span>
+
+    <span
+        id="weatherStatus"
+        class="loading"
+    >
+        LOADING
+    </span>
+
+</div>
+
+
+<div class="system-row">
+
+    <span>
+        🎙 MICROPHONE
+    </span>
+
+    <span
+        id="voiceStatus"
+        class="standby"
+    >
+        STANDBY
+    </span>
+
+</div>
+
+
+<div class="system-row">
+
+    <span>
+        🔊 SPEECH
+    </span>
+
+    <span
+        id="speechStatus"
+        class="ready"
+    >
+        READY
+    </span>
+
+</div>
+
+
+</div>
+
+
+
+<div class="panel">
+
+<h3>
+
+    LOCAL WEATHER
+
+</h3>
+
+
+<div class="weather-card">
+
+
+<div
+    class="weather-icon"
+    id="weatherIcon"
+>
+
+    🌐
+
+</div>
+
+
+<div>
+
+
+<div
+    class="weather-temp"
+    id="weatherTemp"
+>
+
+    --°
+
+</div>
+
+
+<div
+    class="weather-condition"
+    id="weatherCondition"
+>
+
+    Waiting for weather...
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<div class="weather-details">
+
+
+<div class="weather-detail">
+
+    FEELS LIKE
+
+    <br>
+
+    <strong id="weatherFeels">
+        --
+    </strong>
+
+</div>
+
+
+<div class="weather-detail">
+
+    WIND
+
+    <br>
+
+    <strong id="weatherWind">
+        --
+    </strong>
+
+</div>
+
+
+<div class="weather-detail">
+
+    RAIN
+
+    <br>
+
+    <strong id="weatherRain">
+        --
+    </strong>
+
+</div>
+
+
+<div class="weather-detail">
+
+    UPDATED
+
+    <br>
+
+    <strong id="weatherUpdated">
+        --
+    </strong>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<div class="panel">
+
+<h3>
+
+    CONNECTION
+
+</h3>
+
+
+<div class="system-row">
+
+    <span>
+        SERVER
+    </span>
+
+    <span class="ready">
+        BLACKFORCE
+    </span>
+
+</div>
+
+
+<div class="system-row">
+
+    <span>
+        ENDPOINT
+    </span>
+
+    <span class="ready">
+        ARACHNE
+    </span>
+
+</div>
+
+
+<div class="system-row">
+
+    <span>
+        AI VOICE
+    </span>
+
+    <span
+        id="voiceName"
+        class="ready"
+    >
+        LOADING
+    </span>
+
+</div>
+
+
+</div>
+
+
+</aside>
+
+
+</div>
+
+
+
+<section class="assistant">
+
+
+<div class="assistant-title">
+
+    ARACHNE COMMUNICATION CHANNEL
+
+</div>
+
+
+<div id="response">
+
+<strong>ARACHNE:</strong>
+Systems online. What do you need?
+
+</div>
+
+
+<div class="command-area">
+
+
+<input
+    id="commandInput"
+    type="text"
+    placeholder="Ask Arachne something..."
+    autocomplete="off"
+>
+
+
+<button id="sendButton">
+
+    SEND
+
+</button>
+
+
+<button id="voiceButton">
+
+    🎙 VOICE
+
+</button>
+
+
+<button id="stopButton">
+
+    🔇 STOP
+
+</button>
+
+
+</div>
+
+
+
+<div class="quick-actions">
+
+
+<button data-command="Hello Arachne">
+
+    HELLO
+
+</button>
+
+
+<button data-command="What can you do?">
+
+    ABILITIES
+
+</button>
+
+
+<button data-command="What is the weather right now?">
+
+    WEATHER
+
+</button>
+
+
+<button data-command="Give me a quick system status update">
+
+    SYSTEM CHECK
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const N8N_WEBHOOK =
+    "https://n8n.blackforce.ca/webhook/arachne";
+
+
+let currentWeather =
+    null;
+
+
+let isSending =
+    false;
+
+
+let arachneVoice =
+    null;
+
+
+let recognition =
+    null;
+
+
+let listening =
+    false;
+
+
+/*
+Prevents SpeechRecognition.start()
+from being called twice while the
+browser is still starting a session.
+*/
+let startingRecognition =
+    false;
+
+
+let recognitionStartTimer =
+    null;
+
+
+/*
+If a browser accepts recognition.start() but never
+actually starts listening, this timer catches it.
+*/
+let recognitionWatchdog =
+    null;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const commandInput =
+    document.getElementById(
+        "commandInput"
+    );
+
+
+const sendButton =
+    document.getElementById(
+        "sendButton"
+    );
+
+
+const voiceButton =
+    document.getElementById(
+        "voiceButton"
+    );
+
+
+const stopButton =
+    document.getElementById(
+        "stopButton"
+    );
+
+
+const responseBox =
+    document.getElementById(
+        "response"
+    );
+
+
+const systemStatus =
+    document.getElementById(
+        "systemStatus"
+    );
+
+
+const voiceStatus =
+    document.getElementById(
+        "voiceStatus"
+    );
+
+
+const n8nStatus =
+    document.getElementById(
+        "n8nStatus"
+    );
+
+
+const speechStatus =
+    document.getElementById(
+        "speechStatus"
+    );
+
+
+const weatherStatus =
+    document.getElementById(
+        "weatherStatus"
+    );
+
+
+const voiceName =
+    document.getElementById(
+        "voiceName"
+    );
+
+
+const arachneCore =
+    document.getElementById(
+        "arachneCore"
+    );
+
+
+/* =====================================================
+   CLOCK
+===================================================== */
+
+function updateClock() {
+
+
+    const now =
+        new Date();
+
+
+    document
+        .getElementById(
+            "time"
+        )
+        .textContent =
+
+        now.toLocaleTimeString(
+
+            [],
+
+            {
+
+                hour:
+                    "2-digit",
+
+                minute:
+                    "2-digit",
+
+                hour12:
+                    false
+
+            }
+
+        );
+
+
+    document
+        .getElementById(
+            "date"
+        )
+        .textContent =
+
+        now.toLocaleDateString(
+
+            [],
+
+            {
+
+                weekday:
+                    "long",
+
+                month:
+                    "long",
+
+                day:
+                    "numeric",
+
+                year:
+                    "numeric"
+
+            }
+
+        ).toUpperCase();
+
+
+}
+
+
+updateClock();
+
+
+setInterval(
+    updateClock,
+    1000
+);
+
+
+/* =====================================================
+   SAFE HTML
+===================================================== */
+
+function escapeHTML(text) {
+
+
+    const element =
+        document.createElement(
+            "div"
+        );
+
+
+    element.textContent =
+        String(text);
+
+
+    return element.innerHTML;
+
+
+}
+
+
+/* =====================================================
+   CHAT DISPLAY
+===================================================== */
+
+function showArachne(text) {
+
+
+    responseBox.innerHTML =
+
+        "<strong>ARACHNE:</strong> " +
+
+        escapeHTML(text);
+
+
+}
+
+
+function showUser(text) {
+
+
+    responseBox.innerHTML =
+
+        '<strong class="user-message">YOU:</strong> ' +
+
+        escapeHTML(text);
+
+
+}
+
+
+/* =====================================================
+   WEATHER
+===================================================== */
+
+function decodeWeather(code) {
+
+
+    const weatherCodes = {
+
+
+        0: {
+            text: "Clear sky",
+            icon: "☀️"
+        },
+
+
+        1: {
+            text: "Mainly clear",
+            icon: "🌤️"
+        },
+
+
+        2: {
+            text: "Partly cloudy",
+            icon: "⛅"
+        },
+
+
+        3: {
+            text: "Overcast",
+            icon: "☁️"
+        },
+
+
+        45: {
+            text: "Fog",
+            icon: "🌫️"
+        },
+
+
+        48: {
+            text: "Freezing fog",
+            icon: "🌫️"
+        },
+
+
+        51: {
+            text: "Light drizzle",
+            icon: "🌦️"
+        },
+
+
+        53: {
+            text: "Drizzle",
+            icon: "🌦️"
+        },
+
+
+        55: {
+            text: "Heavy drizzle",
+            icon: "🌧️"
+        },
+
+
+        61: {
+            text: "Light rain",
+            icon: "🌧️"
+        },
+
+
+        63: {
+            text: "Rain",
+            icon: "🌧️"
+        },
+
+
+        65: {
+            text: "Heavy rain",
+            icon: "🌧️"
+        },
+
+
+        71: {
+            text: "Light snow",
+            icon: "🌨️"
+        },
+
+
+        73: {
+            text: "Snow",
+            icon: "❄️"
+        },
+
+
+        75: {
+            text: "Heavy snow",
+            icon: "❄️"
+        },
+
+
+        80: {
+            text: "Light rain showers",
+            icon: "🌦️"
+        },
+
+
+        81: {
+            text: "Rain showers",
+            icon: "🌧️"
+        },
+
+
+        82: {
+            text: "Heavy rain showers",
+            icon: "⛈️"
+        },
+
+
+        85: {
+            text: "Snow showers",
+            icon: "🌨️"
+        },
+
+
+        86: {
+            text: "Heavy snow showers",
+            icon: "❄️"
+        },
+
+
+        95: {
+            text: "Thunderstorm",
+            icon: "⛈️"
+        },
+
+
+        96: {
+            text: "Thunderstorm with hail",
+            icon: "⛈️"
+        },
+
+
+        99: {
+            text: "Severe thunderstorm",
+            icon: "⛈️"
+        }
+
+
+    };
+
+
+    return weatherCodes[code] || {
+
+        text:
+            "Unknown conditions",
+
+        icon:
+            "🌐"
+
+    };
+
+
+}
+
+
+/* =====================================================
+   WEATHER API
+===================================================== */
+
+async function fetchWeather(
+    latitude,
+    longitude
+) {
+
+
+    weatherStatus.textContent =
+        "UPDATING";
+
+
+    weatherStatus.className =
+        "loading";
+
+
+    try {
+
+
+        const weatherURL =
+
+            "https://api.open-meteo.com/v1/forecast" +
+
+            "?latitude=" +
+            encodeURIComponent(
+                latitude
+            ) +
+
+            "&longitude=" +
+            encodeURIComponent(
+                longitude
+            ) +
+
+            "&current=" +
+
+            [
+
+                "temperature_2m",
+
+                "apparent_temperature",
+
+                "relative_humidity_2m",
+
+                "precipitation",
+
+                "weather_code",
+
+                "wind_speed_10m"
+
+            ].join(",") +
+
+            "&temperature_unit=celsius" +
+
+            "&wind_speed_unit=kmh" +
+
+            "&precipitation_unit=mm" +
+
+            "&timezone=auto";
+
+
+        const response =
+            await fetch(
+                weatherURL
+            );
+
+
+        if (!response.ok) {
+
+
+            throw new Error(
+
+                "Weather HTTP " +
+
+                response.status
+
+            );
+
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.current) {
+
+
+            throw new Error(
+                "Weather data missing"
+            );
+
+
+        }
+
+
+        const weather =
+            data.current;
+
+
+        const condition =
+            decodeWeather(
+
+                weather.weather_code
+
+            );
+
+
+        currentWeather = {
+
+
+            temperature:
+                weather.temperature_2m,
+
+
+            feelsLike:
+                weather.apparent_temperature,
+
+
+            humidity:
+                weather.relative_humidity_2m,
+
+
+            precipitation:
+                weather.precipitation,
+
+
+            wind:
+                weather.wind_speed_10m,
+
+
+            condition:
+                condition.text,
+
+
+            weatherCode:
+                weather.weather_code,
+
+
+            updated:
+                weather.time
+
+
+        };
+
+
+        updateWeatherDisplay();
+
+
+        weatherStatus.textContent =
+            "LIVE";
+
+
+        weatherStatus.className =
+            "ready";
+
+
+    }
+
+    catch(error) {
+
+
+        console.error(
+
+            "WEATHER ERROR:",
+
+            error
+
+        );
+
+
+        weatherStatus.textContent =
+            "ERROR";
+
+
+        weatherStatus.className =
+            "standby";
+
+
+        document
+            .getElementById(
+                "weatherCondition"
+            )
+            .textContent =
+
+            "Weather unavailable";
+
+
+    }
+
+
+}
+
+
+/* =====================================================
+   LOCATION FOR WEATHER
+===================================================== */
+
+function loadLocalWeather() {
+
+
+    if (
+        !navigator.geolocation
+    ) {
+
+
+        weatherStatus.textContent =
+            "UNAVAILABLE";
+
+
+        return;
+
+
+    }
+
+
+    weatherStatus.textContent =
+        "LOCATION";
+
+
+    navigator.geolocation
+        .getCurrentPosition(
+
+
+            function(position) {
+
+
+                fetchWeather(
+
+                    position
+                        .coords
+                        .latitude,
+
+                    position
+                        .coords
+                        .longitude
+
+                );
+
+
+            },
+
+
+            function(error) {
+
+
+                console.warn(
+
+                    "LOCATION ERROR:",
+
+                    error
+
+                );
+
+
+                weatherStatus.textContent =
+                    "LOCATION OFF";
+
+
+                weatherStatus.className =
+                    "standby";
+
+
+                document
+                    .getElementById(
+                        "weatherCondition"
+                    )
+                    .textContent =
+
+                    "Allow location for weather";
+
+
+            },
+
+
+            {
+
+                enableHighAccuracy:
+                    false,
+
+                timeout:
+                    10000,
+
+                maximumAge:
+                    600000
+
+            }
+
+
+        );
+
+
+}
+
+
+/* =====================================================
+   WEATHER DISPLAY
+===================================================== */
+
+function updateWeatherDisplay() {
+
+
+    if (!currentWeather) {
+
+        return;
+
+    }
+
+
+    const condition =
+        decodeWeather(
+
+            currentWeather.weatherCode
+
+        );
+
+
+    document
+        .getElementById(
+            "weatherIcon"
+        )
+        .textContent =
+
+        condition.icon;
+
+
+    document
+        .getElementById(
+            "weatherTemp"
+        )
+        .textContent =
+
+        Math.round(
+
+            currentWeather.temperature
+
+        ) +
+
+        "°C";
+
+
+    document
+        .getElementById(
+            "weatherCondition"
+        )
+        .textContent =
+
+        currentWeather.condition;
+
+
+    document
+        .getElementById(
+            "weatherFeels"
+        )
+        .textContent =
+
+        Math.round(
+
+            currentWeather.feelsLike
+
+        ) +
+
+        "°C";
+
+
+    document
+        .getElementById(
+            "weatherWind"
+        )
+        .textContent =
+
+        Math.round(
+
+            currentWeather.wind
+
+        ) +
+
+        " km/h";
+
+
+    document
+        .getElementById(
+            "weatherRain"
+        )
+        .textContent =
+
+        currentWeather.precipitation +
+
+        " mm";
+
+
+    document
+        .getElementById(
+            "weatherUpdated"
+        )
+        .textContent =
+
+        new Date(
+
+            currentWeather.updated
+
+        ).toLocaleTimeString(
+
+            [],
+
+            {
+
+                hour:
+                    "2-digit",
+
+                minute:
+                    "2-digit"
+
+            }
+
+        );
+
+
+}
+
+
+/* =====================================================
+   WEATHER CONTEXT
+===================================================== */
+
+function createWeatherContext() {
+
+
+    if (!currentWeather) {
+
+        return "";
+
+    }
+
+
+    return `
+
+[ARACHNE LIVE WEATHER CONTEXT]
+
+Current local weather:
+
+Temperature:
+${currentWeather.temperature}°C
+
+Feels like:
+${currentWeather.feelsLike}°C
+
+Conditions:
+${currentWeather.condition}
+
+Humidity:
+${currentWeather.humidity}%
+
+Precipitation:
+${currentWeather.precipitation} mm
+
+Wind:
+${currentWeather.wind} km/h
+
+Use this information only when relevant.
+`;
+
+
+}
+
+
+/* =====================================================
+   ARACHNE VOICE SELECTION
+===================================================== */
+
+function loadArachneVoice() {
+
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+
+        voiceName.textContent =
+            "UNAVAILABLE";
+
+
+        return;
+
+
+    }
+
+
+    const voices =
+        window
+            .speechSynthesis
+            .getVoices();
+
+
+    if (!voices.length) {
+
+        return;
+
+    }
+
+
+    const ranked =
+        voices.map(
+
+            function(voice) {
+
+
+                const name =
+                    voice.name
+                        .toLowerCase();
+
+
+                const language =
+                    voice.lang
+                        .toLowerCase();
+
+
+                let score =
+                    0;
+
+
+                if (
+                    language
+                        .startsWith("en")
+                ) {
+
+
+                    score += 200;
+
+
+                }
+
+                else {
+
+
+                    score -= 1000;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "natural"
+                    )
+                ) {
+
+
+                    score += 200;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "neural"
+                    )
+                ) {
+
+
+                    score += 200;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "microsoft"
+                    )
+                ) {
+
+
+                    score += 100;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "google"
+                    )
+                ) {
+
+
+                    score += 80;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "ryan"
+                    )
+                ) {
+
+
+                    score += 100;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "guy"
+                    )
+                ) {
+
+
+                    score += 95;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "davis"
+                    )
+                ) {
+
+
+                    score += 90;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "aria"
+                    )
+                ) {
+
+
+                    score += 90;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "jenny"
+                    )
+                ) {
+
+
+                    score += 85;
+
+
+                }
+
+
+                if (
+                    name.includes(
+                        "sonia"
+                    )
+                ) {
+
+
+                    score += 80;
+
+
+                }
+
+
+                if (
+                    voice.localService
+                    === false
+                ) {
+
+
+                    score += 25;
+
+
+                }
+
+
+                return {
+
+                    voice:
+                        voice,
+
+                    score:
+                        score
+
+                };
+
+
+            }
+
+        );
+
+
+    ranked.sort(
+
+        function(a, b) {
+
+
+            return (
+                b.score -
+                a.score
+            );
+
+
+        }
+
+    );
+
+
+    arachneVoice =
+        ranked[0]?.voice
+        || null;
+
+
+    if (arachneVoice) {
+
+
+        console.log(
+
+            "ARACHNE VOICE:",
+
+            arachneVoice.name,
+
+            arachneVoice.lang
+
+        );
+
+
+        let displayName =
+            arachneVoice.name;
+
+
+        if (
+            displayName.length > 18
+        ) {
+
+
+            displayName =
+
+                displayName
+                    .substring(
+                        0,
+                        18
+                    ) +
+
+                "...";
+
+
+        }
+
+
+        voiceName.textContent =
+
+            displayName
+                .toUpperCase();
+
+
+        speechStatus.textContent =
+            "READY";
+
+
+    }
+
+
+}
+
+
+loadArachneVoice();
+
+
+if (
+    "speechSynthesis" in window
+) {
+
+
+    window
+        .speechSynthesis
+        .onvoiceschanged =
+
+        loadArachneVoice;
+
+
+}
+
+
+/* =====================================================
+   ARACHNE SPEAKS
+===================================================== */
+
+function speak(text) {
+
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+
+        speechStatus.textContent =
+            "UNAVAILABLE";
+
+
+        return;
+
+
+    }
+
+
+    window
+        .speechSynthesis
+        .cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+
+            String(text)
+
+        );
+
+
+    if (arachneVoice) {
+
+
+        speech.voice =
+            arachneVoice;
+
+
+        speech.lang =
+            arachneVoice.lang;
+
+
+    }
+
+    else {
+
+
+        speech.lang =
+            "en-CA";
+
+
+    }
+
+
+    speech.rate =
+        0.95;
+
+
+    speech.pitch =
+        0.9;
+
+
+    speech.volume =
+        1;
+
+
+    speech.onstart =
+        function() {
+
+
+            speechStatus.textContent =
+                "SPEAKING";
+
+
+            systemStatus.textContent =
+                "Arachne speaking...";
+
+
+            arachneCore
+                .classList
+                .add(
+                    "speaking"
+                );
+
+
+        };
+
+
+    speech.onend =
+        function() {
+
+
+            speechStatus.textContent =
+                "READY";
+
+
+            systemStatus.textContent =
+                "Systems online.";
+
+
+            arachneCore
+                .classList
+                .remove(
+                    "speaking"
+                );
+
+
+        };
+
+
+    speech.onerror =
+        function(error) {
+
+
+            console.error(
+
+                "SPEECH ERROR:",
+
+                error
+
+            );
+
+
+            speechStatus.textContent =
+                "ERROR";
+
+
+            arachneCore
+                .classList
+                .remove(
+                    "speaking"
+                );
+
+
+        };
+
+
+    window
+        .speechSynthesis
+        .speak(
+            speech
+        );
+
+
+}
+
+
+/* =====================================================
+   EXTRACT N8N ANSWER
+===================================================== */
+
+function extractAnswer(data) {
+
+
+    if (!data) {
+
+        return null;
+
+    }
+
+
+    if (
+        typeof data ===
+        "string"
+    ) {
+
+
+        return data;
+
+
+    }
+
+
+    if (
+        Array.isArray(data)
+    ) {
+
+
+        if (!data.length) {
+
+            return null;
+
+        }
+
+
+        return extractAnswer(
+
+            data[0]
+
+        );
+
+
+    }
+
+
+    return (
+
+        data.output ||
+
+        data.answer ||
+
+        data.response ||
+
+        data.text ||
+
+        data.message ||
+
+        null
+
+    );
+
+
+}
+
+
+/* =====================================================
+   SEND TO N8N
+===================================================== */
+
+async function askArachne(message) {
+
+
+    message =
+
+        String(
+            message || ""
+        ).trim();
+
+
+    if (
+        !message ||
+        isSending
+    ) {
+
+
+        return;
+
+
+    }
+
+
+    isSending =
+        true;
+
+
+    sendButton.disabled =
+        true;
+
+
+    showUser(
+        message
+    );
+
+
+    systemStatus.textContent =
+        "Processing command...";
+
+
+    n8nStatus.textContent =
+        "PROCESSING";
+
+
+    n8nStatus.className =
+        "loading";
+
+
+    try {
+
+
+        const aiMessage =
+
+            message +
+
+            createWeatherContext();
+
+
+        const formData =
+            new URLSearchParams();
+
+
+        formData.append(
+
+            "message",
+
+            aiMessage
+
+        );
+
+
+        formData.append(
+
+            "originalMessage",
+
+            message
+
+        );
+
+
+        formData.append(
+
+            "clientTime",
+
+            new Date()
+                .toISOString()
+
+        );
+
+
+        const request =
+            await fetch(
+
+                N8N_WEBHOOK,
+
+                {
+
+                    method:
+                        "POST",
+
+                    body:
+                        formData
+
+                }
+
+            );
+
+
+        const rawResponse =
+            await request.text();
+
+
+        console.log(
+
+            "N8N STATUS:",
+
+            request.status
+
+        );
+
+
+        console.log(
+
+            "N8N RESPONSE:",
+
+            rawResponse
+
+        );
+
+
+        if (!request.ok) {
+
+
+            throw new Error(
+
+                "n8n HTTP " +
+
+                request.status
+
+            );
+
+
+        }
+
+
+        let data;
+
+
+        try {
+
+
+            data =
+                JSON.parse(
+                    rawResponse
+                );
+
+
+        }
+
+        catch {
+
+
+            data =
+                rawResponse;
+
+
+        }
+
+
+        const answer =
+            extractAnswer(
+                data
+            );
+
+
+        if (!answer) {
+
+
+            throw new Error(
+
+                "No AI answer returned."
+
+            );
+
+
+        }
+
+
+        showArachne(
+            answer
+        );
+
+
+        speak(
+            answer
+        );
+
+
+        systemStatus.textContent =
+            "Command complete.";
+
+
+        n8nStatus.textContent =
+            "READY";
+
+
+        n8nStatus.className =
+            "ready";
+
+
+    }
+
+    catch(error) {
+
+
+        console.error(
+
+            "ARACHNE ERROR:",
+
+            error
+
+        );
+
+
+        showArachne(
+
+            "Connection failed: " +
+
+            error.message
+
+        );
+
+
+        systemStatus.textContent =
+            "AI connection failed.";
+
+
+        n8nStatus.textContent =
+            "ERROR";
+
+
+        n8nStatus.className =
+            "standby";
+
+
+    }
+
+    finally {
+
+
+        isSending =
+            false;
+
+
+        sendButton.disabled =
+            false;
+
+
+    }
+
+
+}
+
+
+/* =====================================================
+   TEXT SEND
+===================================================== */
+
+sendButton.addEventListener(
+
+    "click",
+
+    function() {
+
+
+        const message =
+            commandInput.value;
+
+
+        commandInput.value =
+            "";
+
+
+        askArachne(
+            message
+        );
+
+
+    }
+
+);
+
+
+commandInput.addEventListener(
+
+    "keydown",
+
+    function(event) {
+
+
+        if (
+            event.key ===
+            "Enter"
+        ) {
+
+
+            event.preventDefault();
+
+
+            sendButton.click();
+
+
+        }
+
+
+    }
+
+);
+
+
+/* =====================================================
+   QUICK BUTTONS
+===================================================== */
+
+document
+    .querySelectorAll(
+        "[data-command]"
+    )
+    .forEach(
+
+        function(button) {
+
+
+            button.addEventListener(
+
+                "click",
+
+                function() {
+
+
+                    askArachne(
+
+                        button
+                            .dataset
+                            .command
+
+                    );
+
+
+                }
+
+            );
+
+
+        }
+
+    );
+
+
+/* =====================================================
+   SPEECH RECOGNITION
+===================================================== */
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+
+/*
+Reset every piece of voice-recognition UI/state
+in one place so the browser can't get stuck
+thinking a recognition session is still starting.
+*/
+function resetRecognitionState() {
+
+    listening =
+        false;
+
+    startingRecognition =
+        false;
+
+
+    if (recognitionStartTimer) {
+
+        clearTimeout(
+            recognitionStartTimer
+        );
+
+        recognitionStartTimer =
+            null;
+    }
+
+
+    if (recognitionWatchdog) {
+
+        clearTimeout(
+            recognitionWatchdog
+        );
+
+        recognitionWatchdog =
+            null;
+    }
+
+
+    voiceButton
+        .classList
+        .remove(
+            "listening"
+        );
+
+
+    voiceButton.textContent =
+        "🎙 VOICE";
+}
+
+
+if (SpeechRecognition) {
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        "en-US";
+
+
+    recognition.continuous =
+        false;
+
+
+    recognition.interimResults =
+        true;
+
+
+    recognition.maxAlternatives =
+        1;
+
+
+    recognition.onstart =
+        function () {
+
+            /*
+            start() succeeded, so the browser is now
+            officially listening.
+            */
+
+            startingRecognition =
+                false;
+
+            listening =
+                true;
+
+
+            if (recognitionWatchdog) {
+
+                clearTimeout(
+                    recognitionWatchdog
+                );
+
+                recognitionWatchdog =
+                    null;
+            }
+
+
+            console.log(
+                "Speech recognition started"
+            );
+
+
+            voiceButton
+                .classList
+                .add(
+                    "listening"
+                );
+
+
+            voiceButton.textContent =
+                "🔴 LISTENING";
+
+
+            voiceStatus.textContent =
+                "LISTENING";
+
+
+            voiceStatus.className =
+                "ready";
+
+
+            systemStatus.textContent =
+                "Listening for your voice...";
+        };
+
+
+    recognition.onaudiostart =
+        function () {
+
+            console.log(
+                "Microphone audio detected"
+            );
+
+
+            systemStatus.textContent =
+                "Microphone active...";
+        };
+
+
+    recognition.onsoundstart =
+        function () {
+
+            console.log(
+                "Sound detected"
+            );
+
+
+            systemStatus.textContent =
+                "Sound detected...";
+        };
+
+
+    recognition.onspeechstart =
+        function () {
+
+            console.log(
+                "Speech detected"
+            );
+
+
+            systemStatus.textContent =
+                "Speech detected...";
+        };
+
+
+    recognition.onresult =
+        function (event) {
+
+            let transcript =
+                "";
+
+            let finalTranscript =
+                "";
+
+
+            for (
+                let i = event.resultIndex;
+                i < event.results.length;
+                i++
+            ) {
+
+                const spokenText =
+                    event
+                        .results[i][0]
+                        .transcript;
+
+
+                transcript +=
+                    spokenText;
+
+
+                if (
+                    event.results[i].isFinal
+                ) {
+
+                    finalTranscript +=
+                        spokenText;
+                }
+            }
+
+
+            console.log(
+                "HEARD:",
+                transcript
+            );
+
+
+            commandInput.value =
+                transcript;
+
+
+            systemStatus.textContent =
+                "Heard: " +
+                transcript;
+
+
+            /*
+            Only send to Arachne after the browser
+            marks the phrase as final.
+            */
+            if (
+                finalTranscript.trim()
+            ) {
+
+                const finalMessage =
+                    finalTranscript.trim();
+
+
+                /*
+                End the recognition session before
+                making the n8n request.
+                */
+                if (
+                    recognition &&
+                    listening
+                ) {
+
+                    recognition.stop();
+                }
+
+
+                askArachne(
+                    finalMessage
+                );
+            }
+        };
+
+
+    recognition.onnomatch =
+        function () {
+
+            console.log(
+                "Speech not understood"
+            );
+
+
+            systemStatus.textContent =
+                "I heard you, but couldn't understand that.";
+        };
+
+
+    recognition.onerror =
+        function (event) {
+
+            console.error(
+                "SPEECH RECOGNITION ERROR:",
+                event.error,
+                event
+            );
+
+
+            resetRecognitionState();
+
+
+            voiceStatus.textContent =
+                "ERROR";
+
+
+            voiceStatus.className =
+                "standby";
+
+
+            if (
+                event.error ===
+                "no-speech"
+            ) {
+
+                showArachne(
+                    "I didn't hear anything. Try speaking again."
+                );
+            }
+
+            else if (
+                event.error ===
+                "audio-capture"
+            ) {
+
+                showArachne(
+                    "I can access this site, but I can't capture audio from your microphone."
+                );
+            }
+
+            else if (
+                event.error ===
+                "not-allowed"
+            ) {
+
+                showArachne(
+                    "Microphone or speech recognition permission is blocked."
+                );
+            }
+
+            else if (
+                event.error ===
+                "network"
+            ) {
+
+                showArachne(
+                    "The browser's speech recognition service couldn't connect."
+                );
+            }
+
+            else if (
+                event.error ===
+                "aborted"
+            ) {
+
+                systemStatus.textContent =
+                    "Voice recognition stopped.";
+            }
+
+            else {
+
+                showArachne(
+                    "Speech recognition error: " +
+                    event.error
+                );
+            }
+        };
+
+
+    recognition.onend =
+        function () {
+
+            console.log(
+                "Speech recognition ended"
+            );
+
+
+            resetRecognitionState();
+
+
+            voiceStatus.textContent =
+                "STANDBY";
+
+
+            voiceStatus.className =
+                "standby";
+        };
+
+}
+
+else {
+
+    voiceStatus.textContent =
+        "UNSUPPORTED";
+
+
+    voiceStatus.className =
+        "standby";
+}
+
+
+/* =====================================================
+   MICROPHONE BUTTON
+===================================================== */
+
+voiceButton.addEventListener(
+
+    "click",
+
+    function () {
+
+        if (!recognition) {
+
+            showArachne(
+                "This browser doesn't support Arachne's current speech recognition system."
+            );
+
+            return;
+        }
+
+
+        /*
+        Clicking while listening stops the current session.
+        */
+        if (listening) {
+
+            recognition.stop();
+
+            return;
+        }
+
+
+        /*
+        Ignore another click while the browser is still
+        opening the recognition service.
+        */
+        if (startingRecognition) {
+
+            console.log(
+                "Recognition is already starting..."
+            );
+
+            return;
+        }
+
+
+        /*
+        Stop Arachne talking before trying to listen.
+        */
+        if (
+            "speechSynthesis" in window
+        ) {
+
+            window
+                .speechSynthesis
+                .cancel();
+        }
+
+
+        try {
+
+            startingRecognition =
+                true;
+
+
+            voiceStatus.textContent =
+                "STARTING";
+
+
+            voiceStatus.className =
+                "loading";
+
+
+            systemStatus.textContent =
+                "Starting voice recognition...";
+
+
+            console.log(
+                "Requesting speech recognition..."
+            );
+
+
+            /*
+            IMPORTANT:
+            Start recognition directly from the user's click.
+            No getUserMedia + stop + delayed start chain.
+            The browser already has microphone permission.
+            */
+            recognition.start();
+
+
+            /*
+            Some Chromium-based browsers expose
+            webkitSpeechRecognition but then never fire
+            onstart/onerror. If that happens, tell us instead
+            of leaving Arachne looking frozen.
+            */
+            recognitionWatchdog =
+                setTimeout(
+
+                    function () {
+
+                        if (
+                            startingRecognition &&
+                            !listening
+                        ) {
+
+                            console.error(
+                                "Speech recognition did not start within 3 seconds."
+                            );
+
+
+                            resetRecognitionState();
+
+
+                            voiceStatus.textContent =
+                                "VOICE ERROR";
+
+
+                            voiceStatus.className =
+                                "standby";
+
+
+                            systemStatus.textContent =
+                                "Browser speech recognition did not start.";
+
+
+                            showArachne(
+                                "Your microphone is allowed, but this browser's speech recognition service didn't start. Try this page in Chrome or Edge, or we can switch Arachne to real audio transcription through n8n."
+                            );
+                        }
+
+                    },
+
+                    3000
+                );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "START ERROR:",
+                error
+            );
+
+
+            resetRecognitionState();
+
+
+            voiceStatus.textContent =
+                "ERROR";
+
+
+            voiceStatus.className =
+                "standby";
+
+
+            systemStatus.textContent =
+                "Voice recognition failed to start.";
+
+
+            showArachne(
+                "Voice recognition couldn't start: " +
+                error.message
+            );
+        }
+    }
+);
+
+
+/* =====================================================
+   STOP
+===================================================== */
+
+stopButton.addEventListener(
+
+    "click",
+
+    function() {
+
+
+        if (
+            "speechSynthesis" in window
+        ) {
+
+            window
+                .speechSynthesis
+                .cancel();
+        }
+
+
+        /*
+        Cancel any delayed recognition.start()
+        that hasn't fired yet.
+        */
+        if (recognitionStartTimer) {
+
+            clearTimeout(
+                recognitionStartTimer
+            );
+
+            recognitionStartTimer =
+                null;
+        }
+
+
+        if (recognitionWatchdog) {
+
+            clearTimeout(
+                recognitionWatchdog
+            );
+
+            recognitionWatchdog =
+                null;
+        }
+
+
+        startingRecognition =
+            false;
+
+
+        if (
+            recognition &&
+            listening
+        ) {
+
+            recognition.stop();
+        }
+
+
+        speechStatus.textContent =
+            "READY";
+
+
+        voiceStatus.textContent =
+            "STANDBY";
+
+
+        voiceStatus.className =
+            "standby";
+
+
+        systemStatus.textContent =
+            "Systems online.";
+
+
+        arachneCore
+            .classList
+            .remove(
+                "speaking"
+            );
+    }
+);
+
+
+/* =====================================================
+   START
+===================================================== */
+
+systemStatus.textContent =
+    "Systems online.";
+
+
+/*
+Load weather.
+*/
+
+loadLocalWeather();
+
+
+/*
+Refresh weather every
+10 minutes.
+*/
+
+setInterval(
+
+    loadLocalWeather,
+
+    10 * 60 * 1000
+
+);
+
+
+/*
+Browsers sometimes load
+voices late.
+*/
+
+setTimeout(
+    loadArachneVoice,
+    500
+);
+
+
+setTimeout(
+    loadArachneVoice,
+    1500
+);
+
+
+</script>
+
+</body>
+
+</html>
