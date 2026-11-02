@@ -274,6 +274,14 @@ let sending =
     false;
 
 
+let pendingOverlayTranscript =
+    "";
+
+
+let overlayCommandSubmitted =
+    false;
+
+
 function setOverlayState(
     status,
     text
@@ -459,6 +467,42 @@ async function sendToArachne(
 }
 
 
+function submitRecognizedOverlayCommand(message) {
+    const command =
+        String(message || "").trim();
+
+    if (
+        !command ||
+        overlayCommandSubmitted
+    ) {
+        return;
+    }
+
+    overlayCommandSubmitted =
+        true;
+
+    pendingOverlayTranscript =
+        command;
+
+    try {
+
+        if (
+            recognition &&
+            listening
+        ) {
+
+            recognition.stop();
+        }
+
+    }
+    catch (_) {}
+
+    sendToArachne(
+        command
+    );
+}
+
+
 if (
     SpeechRecognition
 ) {
@@ -485,6 +529,12 @@ if (
 
     recognition.onstart =
         function () {
+
+            pendingOverlayTranscript =
+                "";
+
+            overlayCommandSubmitted =
+                false;
 
             listening =
                 true;
@@ -515,7 +565,7 @@ if (
 
             for (
                 let i =
-                    event.resultIndex;
+                    0;
 
                 i <
                     event.results.length;
@@ -551,6 +601,9 @@ if (
                 transcript.trim()
             ) {
 
+                pendingOverlayTranscript =
+                    transcript.trim();
+
                 setOverlayState(
                     "LISTENING",
                     transcript.trim()
@@ -563,21 +616,8 @@ if (
                 finalTranscript.trim()
             ) {
 
-                const command =
-                    finalTranscript.trim();
-
-
-                try {
-
-                    recognition.stop();
-
-                }
-
-                catch (_) {}
-
-
-                sendToArachne(
-                    command
+                submitRecognizedOverlayCommand(
+                    finalTranscript
                 );
 
             }
@@ -619,10 +659,42 @@ if (
             }
 
 
+            let message =
+                "Voice error: " +
+                event.error;
+
+            if (
+                event.error ===
+                "network"
+            ) {
+                message =
+                    "Speech service offline. Type in Arachne.";
+            }
+            else if (
+                event.error ===
+                "not-allowed"
+            ) {
+                message =
+                    "Microphone permission is blocked.";
+            }
+            else if (
+                event.error ===
+                "audio-capture"
+            ) {
+                message =
+                    "Microphone is unavailable.";
+            }
+            else if (
+                event.error ===
+                "no-speech"
+            ) {
+                message =
+                    "No speech heard. Try again.";
+            }
+
             setOverlayState(
                 "ERROR",
-                "Voice error: " +
-                event.error
+                message
             );
 
         };
@@ -639,6 +711,20 @@ if (
                 .remove(
                     "listening"
                 );
+
+
+            if (
+                pendingOverlayTranscript &&
+                !overlayCommandSubmitted
+            ) {
+
+                submitRecognizedOverlayCommand(
+                    pendingOverlayTranscript
+                );
+
+                return;
+
+            }
 
 
             if (

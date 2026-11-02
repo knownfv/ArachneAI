@@ -1,12 +1,20 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+from PyInstaller.utils.hooks import collect_submodules
+
 
 a = Analysis(
     ['arachne.py'],
     pathex=[],
     binaries=[],
-    datas=[('arachne.html', '.')],
-    hiddenimports=[],
+    datas=[
+        ('arachne.html', '.'),
+        ('arachne-reference.css', '.'),
+        ('arachne-reference.js', '.'),
+        ('arachne-spider.svg', '.'),
+        ('arachne_city_intelligence/config.json', 'arachne_city_intelligence'),
+    ],
+    hiddenimports=['faster_whisper'] + collect_submodules('pywinauto'),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

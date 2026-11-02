@@ -1,0 +1,1073 @@
+:root {
+    --ar-bg: #020b19;
+    --ar-panel: #04152b;
+    --ar-raised: #062044;
+    --ar-edge: rgba(22, 126, 211, .38);
+    --ar-line: rgba(38, 137, 216, .24);
+    --ar-cyan: #12c9ff;
+    --ar-blue: #2e9cff;
+    --ar-text: #e8f4ff;
+    --ar-muted: #8cafd0;
+}
+
+html, body, html body .container { background: var(--ar-bg) !important; }
+body { color: var(--ar-text) !important; font-family: Inter, "Segoe UI", Arial, sans-serif !important; }
+body::before { display: none !important; }
+html body .container, html body.sidebar-collapsed .container {
+    display: grid !important;
+    grid-template-columns: 204px minmax(0, 1fr) !important;
+    grid-template-rows: 50px minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 420px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+}
+html body.sidebar-collapsed .container { grid-template-columns: 68px minmax(0, 1fr) !important; }
+html body .app-sidebar {
+    grid-column: 1 !important; grid-row: 1 / 3 !important;
+    padding: 0 10px 16px !important;
+    border-right: 1px solid var(--ar-edge) !important;
+    background: linear-gradient(180deg, #031329, #020d1e 70%) !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+}
+html body .app-brand {
+    height: 58px !important; min-height: 58px !important;
+    display: grid !important; grid-template-columns: 45px minmax(0,1fr) 24px !important;
+    gap: 8px !important; padding: 0 2px !important;
+    border-bottom: 1px solid var(--ar-line) !important;
+}
+.app-brand-mark { width: 44px !important; height: 44px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.app-brand-mark svg { width: 42px !important; height: 42px !important; filter: none; }
+.app-brand-copy strong { font-size: 16px !important; letter-spacing: .13em !important; color: var(--ar-text) !important; white-space: nowrap; }
+.app-brand-copy span { color: var(--ar-muted) !important; font-size: 10px !important; letter-spacing: 0 !important; }
+.sidebar-toggle { width: 24px !important; height: 28px !important; border: 0 !important; background: transparent !important; color: var(--ar-muted) !important; }
+html body .app-nav { display: flex !important; flex-direction: column !important; gap: 2px !important; padding-top: 18px !important; }
+.app-nav-item[data-arachne-nav="home"] { order: 0; }
+.app-nav-item[data-arachne-nav="assistant"] { order: 1; }
+.app-nav-item[data-arachne-nav="image"] { order: 2; }
+.app-nav-item[data-arachne-nav="files"] { order: 3; }
+.app-nav-item[data-arachne-nav="tools"] { order: 4; }
+.app-nav-item[data-arachne-nav="intelligence"] { order: 5; }
+.app-nav-item[data-arachne-nav="coding"] { order: 6; }
+.app-nav-item[data-arachne-nav="settings"] { order: 7; }
+html body .app-nav-item {
+    flex: 0 0 43px !important; min-height: 43px !important;
+    border-radius: 7px !important; padding: 0 12px !important;
+    color: #abc7e6 !important; font-size: 13px !important; font-weight: 500 !important;
+    box-shadow: none !important;
+}
+html body .app-nav-item:hover { background: rgba(22, 112, 202, .18) !important; border-color: transparent !important; color: #fff !important; }
+html body .app-nav-item.active, html body .app-nav-item.selected {
+    background: linear-gradient(90deg, #0758a9, #043466) !important;
+    border: 1px solid rgba(22, 132, 244, .27) !important;
+    color: white !important; box-shadow: none !important;
+}
+.nav-icon { display: grid !important; place-items: center !important; flex: 0 0 22px !important; width: 22px !important; height: 22px !important; font-size: 0 !important; }
+.nav-icon svg, [data-icon] svg { width: 20px; height: 20px; display: block; }
+.app-nav-item.active .nav-icon { color: var(--ar-cyan); }
+html body header {
+    grid-column: 2 !important; grid-row: 1 !important; display: flex !important;
+    justify-content: space-between !important; align-items: center !important;
+    height: 50px !important; min-height: 50px !important; max-height: 50px !important;
+    padding: 0 18px !important; background: #031329 !important;
+    border-bottom: 1px solid var(--ar-line) !important;
+}
+header #viewTitle { font-size: 11px !important; font-weight: 600 !important; letter-spacing: .07em !important; color: #8ebce4 !important; text-transform: uppercase !important; }
+header .header-meta { display: flex; align-items: center; gap: 18px; color: #8abbe8; font-size: 11px; white-space: nowrap; }
+header .header-meta > span + span { border-left: 1px solid var(--ar-line); padding-left: 18px; }
+header #headerSettings { width: 32px !important; height: 32px !important; padding: 6px !important; color: #a6d4ff !important; background: transparent !important; border: 0 !important; }
+header #headerSettings:hover { color: var(--ar-cyan) !important; background: rgba(14, 131, 222, .15) !important; }
+header #focusViewButton { display: block !important; order: 1; width: auto !important; height: 28px !important; padding: 0 7px !important; color: #80acd2 !important; font-size: 11px !important; }
+header .header-meta { order: 2; }
+header .logo { margin-right: auto; }
+
+html body:not(.settings-open) #assistantView.dashboard, html body.settings-open #assistantView.dashboard {
+    grid-column: 2 !important; grid-row: 2 !important;
+    display: grid !important; grid-template-columns: minmax(0,1fr) 268px !important;
+    grid-template-rows: 78px minmax(0,1fr) !important; grid-template-areas: none !important;
+    width: 100% !important; min-width: 0 !important; height: 100% !important;
+    padding: 0 !important; gap: 0 !important; background: var(--ar-bg) !important;
+}
+html body #assistantView.dashboard[hidden] { display: none !important; }
+html body #assistantView .main-panel {
+    grid-column: 1 !important; grid-row: 1 !important; width: 100% !important;
+    min-height: 0 !important; height: 78px !important; margin: 0 !important;
+    padding: 0 20px !important; display: flex !important; align-items: center !important;
+    border-bottom: 1px solid var(--ar-line) !important;
+    text-align: left !important; overflow: hidden !important;
+}
+#assistantView .main-panel .label, #assistantView .main-panel #time, #assistantView .main-panel #date,
+#assistantView .main-panel .signature-strip, #assistantView .main-panel #systemStatus { display: none !important; }
+html body #assistantView .core-section { width: 100% !important; height: 74px !important; min-height: 74px !important; padding: 0 !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; overflow: hidden !important; }
+html body #assistantView .core-text { width: 205px !important; flex: 0 0 205px !important; margin: 0 !important; padding-left: 54px !important; position: relative; z-index: 2; text-align: left !important; }
+#assistantView .core-text::before { content: ''; position: absolute; left: 0; top: 50%; width: 42px; height: 42px; transform: translateY(-50%); background: url('arachne-spider.svg') center/contain no-repeat; filter: none; }
+#assistantView .core-text h2 { font-size: 16px !important; line-height: 1.15 !important; letter-spacing: .13em !important; font-weight: 700 !important; white-space: nowrap; }
+#assistantView .core-text p { display: block !important; margin-top: 4px !important; color: #7eafd6 !important; font-size: 11px !important; white-space: nowrap; }
+html body #assistantView .core { position: absolute !important; inset: 0 0 0 auto !important; width: min(54%, 420px) !important; height: 74px !important; transform: none !important; opacity: 1 !important; }
+#assistantView .core-icon { display: none !important; }
+html body #assistantView .core .voice-wave { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+#assistantView .voice-wave::before, #assistantView .voice-wave::after { display: none !important; }
+#assistantView .voice-wave svg { width: 100% !important; height: 100% !important; overflow: visible; }
+#assistantView .wave-bar { fill: var(--ar-cyan); filter: none; transform-box: fill-box; transform-origin: center; }
+#assistantView .core.speaking .wave-bar, #assistantView .core.listening .wave-bar { animation: ar-wave 850ms ease-in-out infinite alternate; animation-delay: var(--bar-delay); }
+@keyframes ar-wave { from { transform: scaleY(.54); } to { transform: scaleY(1.2); } }
+
+html body:not(.settings-open) #assistantView .assistant, html body.settings-open #assistantView .assistant { grid-column: 1 !important; grid-row: 2 !important; justify-self: stretch !important; width: auto !important; max-width: none !important; min-width: 0 !important; height: auto !important; min-height: 0 !important; margin: 0 12px 12px 14px !important; padding: 0 !important; display: grid !important; grid-template-rows: minmax(0,1fr) auto !important; border: 1px solid rgba(0, 105, 205, .5) !important; border-radius: 10px !important; background: #03142a !important; box-shadow: none !important; backdrop-filter: none !important; overflow: hidden !important; }
+#assistantView .assistant-heading { position: absolute; top: -73px; left: 20px; z-index: 3; width: auto; min-height: 0 !important; padding: 0 !important; border: 0 !important; display: none !important; }
+html body:not(.settings-open) #assistantView #response, html body.settings-open #assistantView #response { grid-row: 1 !important; align-self: stretch !important; min-height: 0 !important; max-height: none !important; width: 100% !important; height: 100% !important; padding: 18px 22px !important; gap: 14px !important; overflow-y: auto !important; background: transparent !important; }
+#response::-webkit-scrollbar { width: 5px; }
+#response::-webkit-scrollbar-thumb { background: #0a68bb; border-radius: 8px; }
+html body #assistantView #response .chat-message { position: relative !important; width: fit-content !important; max-width: min(76%, 620px) !important; margin-left: 39px !important; padding: 10px 12px !important; border: 1px solid var(--ar-edge) !important; border-radius: 9px !important; background: linear-gradient(160deg, #052047, #041832) !important; box-shadow: none !important; }
+html body #assistantView #response .user-message { align-self: flex-end !important; margin: 0 38px 0 0 !important; border-color: #0752a0 !important; background: linear-gradient(150deg,#083b7a,#062650) !important; }
+#assistantView #response .chat-message .message-author { display: block !important; margin-bottom: 5px !important; color: var(--ar-cyan) !important; font-size: 10px !important; letter-spacing: .05em !important; }
+#assistantView #response .user-message .message-author { color: #94d2ff !important; }
+#assistantView #response .chat-message p { color: #cde5f9 !important; font-size: 13px !important; line-height: 1.5 !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+#assistantView #response .message-avatar { position: absolute; left: -43px; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #086ab9; border-radius: 50%; background: #03162e; }
+#assistantView #response .message-avatar svg { width: 25px; height: 25px; }
+#assistantView #response .user-message .message-avatar { left: auto; right: -42px; color: var(--ar-cyan); }
+#assistantView .chat-empty-stage { grid-row: 1 !important; width: min(100% - 64px, 620px) !important; }
+#assistantView .assistant.chat-empty #response .chat-message { display: block !important; }
+#assistantView #response, #assistantView .chat-empty-stage, #assistantView .command-area { grid-column: 1 !important; }
+#assistantView .chat-empty-kicker { color: var(--ar-muted) !important; }
+#assistantView .chat-empty-prompts button { background: #071f3f !important; border-color: var(--ar-edge) !important; color: var(--ar-text) !important; }
+#assistantView .quick-actions { display: none !important; }
+body.tools-open #assistantView .assistant { grid-template-rows: minmax(0,1fr) auto auto !important; }
+body.tools-open #assistantView .quick-actions { display: flex !important; grid-column: 1 !important; grid-row: 2 !important; min-height: 38px !important; max-height: 38px !important; align-items: center; padding: 0 16px !important; }
+body.tools-open #assistantView .command-area { grid-row: 3 !important; }
+html body #assistantView .command-area { grid-row: 2 !important; align-self: end !important; justify-self: stretch !important; width: calc(100% - 28px) !important; max-width: none !important; min-height: 50px !important; margin: 8px 14px 10px !important; padding: 4px 6px !important; border: 1px solid #0875cf !important; border-radius: 28px !important; background: #031b37 !important; box-shadow: none !important; backdrop-filter: none !important; display: flex !important; align-items: center !important; gap: 4px !important; }
+html body.tools-open #assistantView .command-area { grid-row: 3 !important; }
+#assistantView .composer-signature { display: none !important; }
+html body #assistantView #commandInput { flex: 1 1 auto !important; width: 1px !important; min-width: 0 !important; padding-left: 12px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ar-text) !important; font-size: 13px !important; }
+#commandInput::placeholder { color: #7197bd !important; }
+html body #assistantView .command-area button { flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; height: 36px !important; padding: 7px !important; display: grid !important; place-items: center !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: #badcff !important; font-size: 0 !important; box-shadow: none !important; }
+#assistantView .command-area button svg { width: 20px; height: 20px; }
+html body #assistantView #voiceButton { order: -1; border: 1px solid #12bbff !important; box-shadow: none !important; color: var(--ar-cyan) !important; }
+html body #assistantView #sendButton { order: 5; background: #007cce !important; border: 1px solid #15c7ff !important; color: #d8f6ff !important; box-shadow: none !important; }
+#assistantView #uploadButton { order: 2; } #assistantView #stopButton { order: 4; }
+#assistantView .command-area button:hover:not(:disabled) { background: #0a4578 !important; }
+
+html body #assistantView .reference-rail, html body.settings-open #assistantView .side {
+    grid-column: 2 !important; grid-row: 1 / 3 !important; min-height: 0 !important;
+    display: flex !important; flex-direction: column !important; gap: 9px !important;
+    padding: 9px 10px 10px 12px !important; margin: 0 !important;
+    overflow-y: auto !important; border-left: 1px solid var(--ar-edge) !important;
+    background: #020d1e !important;
+}
+html body.settings-open #assistantView .reference-rail { display: none !important; }
+html body #assistantView .side { display: none !important; }
+.rail-card { flex: 0 0 auto; min-width: 0; border: 1px solid #0a4781; border-radius: 9px; background: #03182f; box-shadow: none; overflow: hidden; }
+.rail-card:first-child { min-height: 225px; }
+.rail-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 34px; padding: 0 11px; border-bottom: 1px solid var(--ar-line); }
+.rail-card-head h3 { display: flex; align-items: center; gap: 8px; min-width: 0; color: #d4eaff; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.rail-card-head h3 svg { width: 16px; height: 16px; color: #a6d4ff; }
+.rail-card-head button { border: 0; background: transparent; color: #63c6ff; font-size: 10px; white-space: nowrap; cursor: pointer; }
+.rail-card-head button:hover { color: #fff; text-decoration: underline; }
+.rail-list { padding: 3px 11px; }
+.rail-empty { padding: 12px 0; color: var(--ar-muted); font-size: 11px; line-height: 1.4; }
+.rail-card:first-child .rail-empty { min-height: 175px; display: grid; place-items: center; text-align: center; }
+.rail-data-row, .rail-activity { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 39px; padding: 5px 0; border-bottom: 1px solid var(--ar-line); }
+.rail-data-row:last-child, .rail-activity:last-child { border: 0; }
+.rail-data-row > span, .rail-activity > span { flex: 0 0 18px; color: #37baff; }
+.rail-data-row svg, .rail-activity svg { width: 17px; height: 17px; }
+.rail-data-row > div, .rail-activity > div { min-width: 0; }
+.rail-data-row strong, .rail-activity strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #76caff; font-size: 10px; font-weight: 600; }
+.rail-data-row small, .rail-activity small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #8baed2; font-size: 9px; margin-top: 2px; }
+.rail-activity time { display: block; margin-top: 2px; color: #527fa8; font-size: 9px; }
+.rail-facts { display: grid; gap: 5px; padding: 9px 11px; }
+.rail-facts div { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; }
+.rail-facts dt { color: #7296ba; } .rail-facts dd { color: #9dceff; text-align: right; }
+.app-brand-mark img { width: 42px !important; height: 42px !important; display: block; filter: none; }
+#assistantView #response .message-avatar img { width: 25px; height: 25px; display: block; }
+html body.settings-open #assistantView .side > .panel { width: 100% !important; }
+#assistantView .side > .assistant-tools { flex: 0 0 auto; display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 4px; color: var(--ar-text); }
+
+@media (max-width: 1050px) {
+    html body .container { grid-template-columns: 68px minmax(0,1fr) !important; }
+    .app-brand-copy { display: none !important; }
+    html body .app-brand { display: flex !important; flex-direction: column !important; gap: 0 !important; height: 84px !important; }
+    html body .app-sidebar .app-nav-item { justify-content: center !important; padding: 0 !important; }
+    .app-nav-item .nav-label { display: none !important; }
+    html body:not(.settings-open) #assistantView.dashboard, html body.settings-open #assistantView.dashboard { grid-template-columns: minmax(0,1fr) 240px !important; }
+}
+@media (max-width: 800px) {
+    html body:not(.settings-open) #assistantView.dashboard, html body.settings-open #assistantView.dashboard { grid-template-columns: minmax(0,1fr) !important; }
+    html body #assistantView .reference-rail, html body.settings-open #assistantView .side { display: none !important; }
+    html body.settings-open #assistantView .side { display: flex !important; grid-column: 1 !important; grid-row: 2 !important; z-index: 5; }
+    header .header-meta #headerRuntime { display: none; }
+}
+@media (max-width: 600px) {
+    html body #assistantView .core-text { width: 160px !important; flex-basis: 160px !important; }
+    #assistantView .core-text h2 { font-size: 13px !important; }
+    html body #assistantView .core { width: 42% !important; opacity: .8 !important; }
+    #assistantView .chat-empty-stage { width: min(100% - 28px, 620px) !important; }
+    #assistantView .chat-empty-prompts { grid-template-columns: minmax(0,1fr) !important; }
+    #assistantView .chat-empty-prompts button { min-height: 45px !important; }
+}
+@media (max-height: 610px) {
+    html body .app-brand { height: 62px !important; min-height: 62px !important; }
+    html body .app-nav { padding-top: 6px !important; }
+    html body .app-nav-item { flex-basis: 36px !important; min-height: 36px !important; }
+    html body:not(.settings-open) #assistantView.dashboard, html body.settings-open #assistantView.dashboard { grid-template-rows: 60px minmax(0,1fr) !important; }
+    html body #assistantView .main-panel, html body #assistantView .core-section { height: 60px !important; min-height: 60px !important; }
+    html body #assistantView .core { height: 60px !important; }
+    .rail-card:nth-child(2) .rail-data-row:nth-child(2), .rail-card:nth-child(3) .rail-data-row:nth-child(2) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #assistantView .wave-bar { animation: none !important; } }
+
+/* The secondary workspaces share the same ink, edges, and accent hierarchy. */
+html body #codingDebuggingView, html body #cityIntelligenceView {
+    grid-column: 2 !important; grid-row: 2 !important;
+    width: 100% !important; height: 100% !important; min-height: 0 !important;
+    max-height: none !important; padding: clamp(16px, 2.5vw, 32px) !important;
+    overflow-x: hidden !important; overflow-y: auto !important;
+    background: var(--ar-bg) !important; color: var(--ar-text) !important;
+    border: 0 !important;
+}
+html body #codingDebuggingView .coding-panel,
+html body #cityIntelligenceView .city-intel-grid > section,
+html body #cityIntelligenceView .city-intel-summary,
+html body #cityIntelligenceView .city-intel-feed {
+    background: var(--ar-panel) !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 0 rgba(55, 157, 255, .07) !important;
+}
+html body #codingDebuggingView .coding-field input,
+html body #codingDebuggingView .coding-field textarea,
+html body #cityIntelligenceView input,
+html body #cityIntelligenceView select {
+    background: #021125 !important; color: var(--ar-text) !important;
+    border-color: var(--ar-edge) !important;
+}
+html body #codingDebuggingView .coding-output,
+html body #codingDebuggingView .coding-diff,
+html body #codingDebuggingView .coding-activity {
+    background: #021125 !important; border-color: var(--ar-line) !important;
+    color: #c9e3fa !important;
+}
+html body #codingDebuggingView .coding-actions button.primary,
+html body #cityIntelligenceView .city-intel-controls button:first-child {
+    background: #075eac !important; border-color: #1499eb !important; color: white !important;
+}
+html body #codingDebuggingView .city-intel-title,
+html body #cityIntelligenceView .city-intel-title { color: var(--ar-text) !important; }
+html body #codingDebuggingView .city-intel-caption,
+html body #cityIntelligenceView .city-intel-caption { color: var(--ar-muted) !important; }
+
+/* Each navigation destination gets a deliberate workspace, without moving its controls. */
+html body.chat-open #assistantView .main-panel { display: none !important; }
+html body.chat-open #assistantView .assistant { grid-row: 1 / 3 !important; margin-top: 14px !important; }
+html body.chat-open #assistantView .reference-rail { grid-row: 1 / 3 !important; }
+html body.tools-open #assistantView .quick-actions { min-height: 46px !important; max-height: 46px !important; gap: 8px !important; overflow-x: auto !important; }
+html body.tools-open #assistantView .quick-actions button { flex: 0 0 auto !important; color: #bce7ff !important; border-color: var(--ar-edge) !important; background: #082347 !important; }
+
+html body.settings-open #assistantView .main-panel,
+html body.settings-open #assistantView .assistant { display: none !important; }
+html body.settings-open #assistantView .side {
+    position: static !important; inset: auto !important; transform: none !important;
+    grid-column: 1 / -1 !important; grid-row: 1 / -1 !important;
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important; grid-auto-rows: max-content !important;
+    align-content: start !important; align-items: start !important; gap: 16px !important;
+    width: 100% !important; max-width: none !important; height: 100% !important;
+    max-height: none !important; min-height: 0 !important;
+    margin: 0 !important; padding: clamp(18px, 3vw, 34px) !important;
+    overflow-x: hidden !important; overflow-y: auto !important;
+    border: 0 !important; background: var(--ar-bg) !important;
+}
+html body.settings-open #assistantView .settings-intro { order: -2; grid-column: 1 / -1; padding-bottom: 15px; border-bottom: 1px solid var(--ar-line); }
+.settings-eyebrow { color: var(--ar-cyan); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.settings-intro h2 { margin: 5px 0; color: var(--ar-text); font-size: 30px; line-height: 1.2; }
+.settings-intro p { color: var(--ar-muted); font-size: 13px; }
+html body.settings-open #assistantView .side > .assistant-tools { order: -1; grid-column: 1 / -1; padding: 14px 16px !important; border: 1px solid var(--ar-edge); border-radius: 8px; background: var(--ar-panel); }
+html body.settings-open #assistantView .side > .panel { min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 20px !important; border: 1px solid var(--ar-edge) !important; border-radius: 8px !important; background: var(--ar-panel) !important; box-shadow: inset 0 1px 0 rgba(55,157,255,.07) !important; }
+html body.settings-open #assistantView .side > .panel h3 { color: var(--ar-text) !important; font-size: 14px !important; letter-spacing: .02em !important; }
+html body.settings-open #assistantView .side .system-row { border-color: var(--ar-line) !important; color: var(--ar-muted) !important; }
+html body.settings-open #assistantView .side .voice-controls select { width: 100% !important; max-width: 100% !important; min-width: 0 !important; background: #021125 !important; color: var(--ar-text) !important; border-color: var(--ar-edge) !important; }
+html body.settings-open #assistantView .side .voice-controls input[type="range"] { width: 100% !important; accent-color: var(--ar-cyan); }
+html body.settings-open #assistantView .side .voice-controls label { color: var(--ar-muted) !important; }
+html body.settings-open #assistantView .side .weather-card,
+html body.settings-open #assistantView .side .weather-detail { background: #062044 !important; border-color: var(--ar-edge) !important; }
+
+html body #imageAnalysisView {
+    grid-column: 2 !important; grid-row: 2 !important; display: grid !important;
+    grid-template-rows: auto minmax(0,1fr); align-content: start; gap: 24px;
+    min-width: 0; min-height: 0; height: 100%; padding: clamp(18px,3vw,36px);
+    overflow: auto; background: var(--ar-bg); color: var(--ar-text);
+}
+html body #imageAnalysisView[hidden] { display: none !important; }
+.image-view-heading { padding-bottom: 18px; border-bottom: 1px solid var(--ar-line); }
+.image-view-kicker { color: var(--ar-cyan); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.image-view-heading h2 { margin: 5px 0; font-size: 32px; line-height: 1.2; }
+.image-view-heading p { color: var(--ar-muted); font-size: 13px; }
+.image-view-content { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(260px,.7fr); gap: 18px; min-height: 0; }
+.image-view-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 260px; padding: 20px; border: 1px solid var(--ar-edge); border-radius: 8px; background: var(--ar-panel); text-align: center; overflow: hidden; }
+.image-view-preview > span { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--ar-edge); border-radius: 8px; color: var(--ar-cyan); background: var(--ar-raised); }
+.image-view-preview > span svg { width: 30px; height: 30px; }
+.image-view-preview strong { font-size: 15px; overflow-wrap: anywhere; }
+.image-view-preview small { color: var(--ar-muted); font-size: 12px; }
+.image-view-preview img { display: block; width: 100%; max-width: 100%; height: min(50vh,430px); object-fit: contain; }
+.image-view-detail { align-self: start; padding: 20px; border: 1px solid var(--ar-edge); border-radius: 8px; background: var(--ar-panel); }
+.image-view-detail h3 { margin: 0 0 9px; font-size: 16px; }
+.image-view-detail p { min-height: 44px; color: var(--ar-muted); font-size: 13px; line-height: 1.45; }
+.image-view-detail button { min-height: 36px; margin: 8px 8px 0 0; padding: 0 13px; border: 1px solid var(--ar-edge); border-radius: 6px; background: #08264a; color: var(--ar-text); cursor: pointer; }
+.image-view-detail #imageViewChoose { border-color: #168be0; background: #075eac; color: white; }
+
+html body.files-open #codingDebuggingView > .city-intel-head + .coding-grid { grid-template-columns: minmax(0,1fr) !important; }
+html body.files-open #codingDebuggingView > .city-intel-head + .coding-grid > aside,
+html body.files-open #codingDebuggingView #codingTaskInput,
+html body.files-open #codingDebuggingView label[for="codingTaskInput"],
+html body.files-open #codingDebuggingView #codingTaskInput + .coding-actions,
+html body.files-open #codingDebuggingView > .coding-grid + .coding-grid { display: none !important; }
+html body.files-open #codingDebuggingView .coding-field:has(#codingTaskInput),
+html body.files-open #codingDebuggingView .coding-field:has(#codingTaskInput) + .coding-actions { display: none !important; }
+html body #codingDebuggingView .coding-panel h3,
+html body #cityIntelligenceView .city-intel-section-head h3 { color: var(--ar-text) !important; font: 650 15px/1.3 Inter,"Segoe UI",Arial,sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body #cityIntelligenceView .city-intel-summary { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 10px !important; }
+html body #cityIntelligenceView .city-intel-stat { min-width: 0; background: #09203d !important; border: 1px solid var(--ar-line) !important; }
+html body #cityIntelligenceView .city-intel-stat-label { color: var(--ar-muted) !important; }
+html body #cityIntelligenceView .city-intel-stat-value { color: var(--ar-text) !important; overflow-wrap: anywhere; }
+
+html body :is(button,input,select,textarea):focus-visible,
+html body .app-nav-item:focus-visible { outline: 2px solid var(--ar-cyan) !important; outline-offset: 2px !important; }
+html body button:disabled { cursor: not-allowed !important; opacity: .58 !important; }
+@media (max-width: 1000px) {
+    html body.settings-open #assistantView .side { grid-template-columns: minmax(0,1fr) !important; }
+    html body #cityIntelligenceView .city-intel-summary { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
+}
+@media (max-width: 800px) {
+    html body.settings-open #assistantView .side { grid-column: 1 !important; grid-row: 1 / -1 !important; display: grid !important; }
+    .image-view-content { grid-template-columns: minmax(0,1fr); }
+    .image-view-preview { min-height: 220px; }
+}
+@media (max-width: 550px) {
+    html body #cityIntelligenceView .city-intel-summary { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+    .image-view-heading h2,.settings-intro h2 { font-size: 26px; }
+}
+
+/* City intelligence keeps source data readable and distinguishes unavailable data from an empty result. */
+html body #cityIntelligenceView { display: grid !important; align-content: start !important; gap: 18px !important; }
+html body #cityIntelligenceView[hidden] { display: none !important; }
+html body #cityIntelligenceView > .city-intel-head,
+html body #cityIntelligenceView > .city-intel-summary,
+html body #cityIntelligenceView > .city-intel-grid { width: min(100%, 1380px) !important; margin-inline: auto !important; }
+html body #cityIntelligenceView > .city-intel-head { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 20px !important; padding: 0 0 18px !important; border-bottom: 1px solid var(--ar-line) !important; }
+#cityIntelligenceView .city-intel-head .label { color: var(--ar-cyan) !important; font-size: 10px !important; font-weight: 700 !important; letter-spacing: .1em !important; }
+#cityIntelligenceView .city-intel-title { margin: 5px 0 !important; font-size: 30px !important; line-height: 1.2 !important; letter-spacing: 0 !important; }
+#cityIntelligenceView .city-intel-caption { max-width: 570px; font-size: 13px !important; line-height: 1.5 !important; }
+html body #cityIntelligenceView .city-intel-controls { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 7px !important; width: min(100%,310px) !important; flex: 0 0 auto !important; }
+#cityIntelligenceView #cityMonitorState { grid-column: 1 / -1; justify-content: end; color: #e9bd7e !important; font: 700 10px/1.2 Inter,"Segoe UI",sans-serif !important; letter-spacing: .03em; }
+#cityIntelligenceView #cityMonitorState[data-state="running"] { color: #84dfb8 !important; }
+#cityIntelligenceView .city-intel-controls button { min-width: 0 !important; min-height: 34px !important; padding: 0 7px !important; border: 1px solid var(--ar-edge) !important; border-radius: 6px !important; background: #08294f !important; color: var(--ar-text) !important; font: 650 11px/1 Inter,"Segoe UI",sans-serif !important; }
+#cityIntelligenceView .city-intel-controls button[data-city-control="start"]:not(:disabled) { background: #086daf !important; border-color: var(--ar-cyan) !important; }
+html body #cityIntelligenceView > .city-intel-summary { margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body #cityIntelligenceView .city-intel-stat { padding: 14px 16px !important; border: 1px solid var(--ar-edge) !important; border-radius: 8px !important; background: var(--ar-panel) !important; }
+#cityIntelligenceView .city-intel-stat-value { margin-top: 8px !important; font: 700 17px/1.2 Inter,"Segoe UI",sans-serif !important; }
+html body #cityIntelligenceView > .city-intel-grid { grid-template-columns: minmax(0,1fr) minmax(250px,300px) !important; gap: 16px !important; align-items: start !important; }
+html body #cityIntelligenceView .city-intel-grid > section,
+html body #cityIntelligenceView .city-intel-source-panel { min-width: 0 !important; padding: 18px !important; border: 1px solid var(--ar-edge) !important; border-radius: 8px !important; background: var(--ar-panel) !important; box-shadow: inset 0 1px 0 rgba(55,157,255,.07) !important; }
+#cityIntelligenceView .city-intel-section-head { min-height: 38px !important; padding-bottom: 12px !important; border-bottom: 1px solid var(--ar-line) !important; }
+#cityIntelligenceView #cityRefreshButton { min-height: 32px !important; padding: 0 12px !important; border: 1px solid var(--ar-edge) !important; border-radius: 6px !important; background: #08294f !important; color: #d8eeff !important; font: 650 11px/1 Inter,"Segoe UI",sans-serif !important; cursor: pointer; }
+#cityIntelligenceView #cityRefreshButton:hover { background: #0b3b6d !important; border-color: #168be0 !important; }
+html body #cityIntelligenceView .city-intel-filters { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 8px !important; padding: 14px 0 !important; }
+#cityIntelligenceView .city-intel-filters #citySearchInput { grid-column: span 2; }
+#cityIntelligenceView .city-intel-filters input,
+#cityIntelligenceView .city-intel-filters select { width: 100% !important; min-width: 0 !important; min-height: 36px !important; padding: 0 10px !important; border: 1px solid var(--ar-edge) !important; border-radius: 6px !important; background: #021125 !important; color: var(--ar-text) !important; font: 12px/1.2 Inter,"Segoe UI",sans-serif !important; }
+#cityIntelligenceView .city-intel-filters input::placeholder { color: var(--ar-muted) !important; }
+#cityIntelligenceView .city-intel-message { min-height: 0 !important; padding: 7px 0 !important; color: var(--ar-muted) !important; font-size: 12px !important; line-height: 1.45 !important; }
+#cityIntelligenceView #cityConnectionMessage[data-tone="warning"] { color: #e9bd7e !important; }
+#cityIntelligenceView #cityConnectionMessage[data-tone="success"] { color: #84dfb8 !important; }
+#cityIntelligenceView #cityConnectionMessage[data-tone="error"] { color: #f39ca5 !important; }
+#cityIntelligenceView .city-intel-empty { padding: 20px 4px !important; color: var(--ar-muted) !important; border-color: var(--ar-line) !important; font-size: 12px !important; }
+#cityIntelligenceView .city-intel-source { border-color: var(--ar-line) !important; }
+#cityIntelligenceView .city-intel-source-name { color: var(--ar-text) !important; font-size: 12px !important; }
+#cityIntelligenceView .city-intel-source .city-intel-meta { color: var(--ar-muted) !important; }
+#cityIntelligenceView .city-intel-source-panel .notice { margin-top: 16px !important; padding: 12px !important; border: 1px solid rgba(228,174,102,.3) !important; border-radius: 6px !important; background: rgba(133,83,23,.13) !important; color: #f2d6ad !important; font-size: 12px !important; line-height: 1.5 !important; }
+#cityIntelligenceView .city-intel-event { border: 1px solid var(--ar-edge) !important; border-left: 3px solid var(--ar-blue) !important; border-radius: 6px !important; background: #08203e !important; }
+#cityIntelligenceView .city-intel-event.priority-high,
+#cityIntelligenceView .city-intel-event.priority-critical { border-left-color: #f17d85 !important; }
+#cityIntelligenceView .city-intel-event.priority-medium { border-left-color: #e9bd7e !important; }
+#cityIntelligenceView .city-intel-event h4 { color: var(--ar-text) !important; }
+#cityIntelligenceView .city-intel-event p { color: #cfe4f8 !important; }
+#cityIntelligenceView .city-intel-event .city-intel-meta { color: var(--ar-muted) !important; }
+
+/* Clear, quiet desktop shell. Keep the existing three-column grid intact. */
+:root {
+    --ar-bg: #101820;
+    --ar-panel: #1a2530;
+    --ar-raised: #23313d;
+    --ar-edge: rgba(216, 229, 239, .16);
+    --ar-line: rgba(216, 229, 239, .11);
+    --ar-cyan: #8ccfdf;
+    --ar-blue: #9bc9e0;
+    --ar-text: #f0f5f8;
+    --ar-muted: #b9c8d4;
+}
+html body .app-sidebar,
+html body header,
+html body #assistantView .reference-rail,
+html body.settings-open #assistantView .side { background: #141e27 !important; box-shadow: none !important; }
+html body .app-sidebar,
+html body #assistantView .reference-rail,
+html body.settings-open #assistantView .side { border-color: var(--ar-edge) !important; }
+.app-brand-mark img { filter: none !important; width: 30px !important; height: 30px !important; }
+html body .app-brand-mark svg,
+html body .app-brand-mark img,
+#assistantView .wave-bar { filter: none !important; }
+html body .app-brand-mark { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html body .app-nav-item { color: var(--ar-muted) !important; }
+html body .app-nav-item.active,
+html body .app-nav-item.selected { background: #293b48 !important; border: 1px solid var(--ar-edge) !important; box-shadow: none !important; }
+html body .app-nav-item:hover { background: #23323e !important; }
+.app-nav-item.active .nav-icon { color: var(--ar-text) !important; }
+header #viewTitle,
+header .header-meta,
+header #focusViewButton,
+#assistantView .core-text p { color: var(--ar-muted) !important; }
+html body :is(small, time, dt, .rail-empty, .chat-empty-kicker, .settings-intro p, .image-view-heading p, .image-view-preview small, .image-view-detail p, .city-intel-caption, .city-intel-meta, .system-row span:first-child, .weather-condition) {
+    color: var(--ar-muted) !important;
+    font-weight: 500 !important;
+}
+html body #assistantView .main-panel { background: #18242e !important; }
+html body #assistantView .core-text { padding-left: 0 !important; width: auto !important; flex-basis: auto !important; }
+#assistantView .core-text::before,
+html body #assistantView .core .voice-wave { display: none !important; }
+#assistantView .core-text h2 { letter-spacing: 0 !important; text-transform: none !important; }
+html body:not(.settings-open) #assistantView .assistant,
+html body.settings-open #assistantView .assistant { position: relative !important; border-color: var(--ar-edge) !important; background: #17232d !important; box-shadow: none !important; }
+html body #assistantView #response .chat-message { border-color: var(--ar-edge) !important; background: #22313d !important; box-shadow: none !important; }
+html body #assistantView #response .user-message { border-color: rgba(185, 215, 230, .24) !important; background: #2b4352 !important; }
+#assistantView #response .chat-message .message-author,
+#assistantView #response .user-message .message-author { color: #c5dce7 !important; }
+#assistantView #response .chat-message p { color: var(--ar-text) !important; }
+#assistantView #response .message-avatar { border-color: var(--ar-edge) !important; background: #253540 !important; color: var(--ar-muted) !important; }
+html body #assistantView .command-area { border-color: var(--ar-edge) !important; background: #23313d !important; box-shadow: none !important; }
+html body #assistantView #voiceButton,
+html body #assistantView #sendButton { border-color: var(--ar-edge) !important; box-shadow: none !important; }
+html body #assistantView #sendButton { background: #476a7d !important; color: #fff !important; }
+html body #assistantView #voiceButton { color: var(--ar-text) !important; }
+html body #assistantView .reference-rail { gap: 14px !important; padding: 14px 12px !important; }
+.rail-card { border: 1px solid var(--ar-edge); border-radius: 8px; background: #1a2630; box-shadow: none; }
+.rail-card:first-child { background: #1f2d37; }
+.rail-card:nth-child(4) { background: #17222b; }
+.rail-card:first-child { min-height: 0; }
+.rail-card-head { min-height: 43px; padding: 0 14px; border-bottom: 1px solid var(--ar-line); }
+.rail-card-head h3 { color: var(--ar-text); font-size: 12px; }
+.rail-card-head h3 svg,
+.rail-data-row > span,
+.rail-activity > span { color: var(--ar-muted); }
+.rail-card-head button { color: #c4dce8; font-size: 11px; }
+.rail-list { padding: 8px 14px 11px; }
+.rail-card:first-child .rail-empty { min-height: 96px; }
+.rail-data-row,
+.rail-activity { min-height: 45px; gap: 11px; padding: 8px 0; }
+.rail-data-row strong,
+.rail-activity strong { color: var(--ar-text); font-size: 11px; }
+.rail-data-row small,
+.rail-activity small,
+.rail-activity time,
+.rail-facts dt { color: var(--ar-muted); font-size: 10px; }
+.rail-facts { gap: 9px; padding: 12px 14px 14px; }
+.rail-facts div { font-size: 11px; }
+.rail-facts dd { color: var(--ar-text); }
+html body.settings-open #assistantView .side > .assistant-tools,
+html body.settings-open #assistantView .side > .panel,
+html body #cityIntelligenceView .city-intel-grid > section,
+html body #cityIntelligenceView .city-intel-source-panel,
+.image-view-preview,
+.image-view-detail {
+    border-color: var(--ar-edge) !important;
+    background: var(--ar-panel) !important;
+    box-shadow: none !important;
+}
+.chat-error-banner[hidden] { display: none !important; }
+.chat-error-banner { position: absolute; z-index: 5; top: 12px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 14px; border: 1px solid #ad7975; border-radius: 7px; background: #3a292b; color: #fff0ec; font-size: 12px; line-height: 1.4; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.chat-error-banner button { flex: 0 0 auto; border: 0; background: transparent; color: #ffe5dd; font: inherit; font-weight: 650; cursor: pointer; text-decoration: underline; }
+.chat-error-banner button:focus-visible { outline: 2px solid #fff0ec; outline-offset: 3px; }
+#cityIntelligenceView .city-intel-event a { color: var(--ar-cyan) !important; }
+@media (max-width: 1100px) {
+    html body #cityIntelligenceView > .city-intel-grid { grid-template-columns: minmax(0,1fr) !important; }
+    html body #cityIntelligenceView > .city-intel-head { flex-wrap: wrap !important; }
+    html body #cityIntelligenceView .city-intel-controls { width: 100% !important; max-width: 380px; }
+    #cityIntelligenceView #cityMonitorState { justify-content: start; }
+}
+@media (max-width: 620px) {
+    #cityIntelligenceView .city-intel-title { font-size: 26px !important; }
+    html body #cityIntelligenceView .city-intel-summary { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+    html body #cityIntelligenceView .city-intel-filters { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+    html body #cityIntelligenceView .city-intel-controls { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+
+/* Modern neutral design-system layer. */
+:root {
+    --ar-bg: #0b0b0b;
+    --ar-panel: #121212;
+    --ar-raised: #1a1a1a;
+    --ar-input: #222222;
+    --ar-edge: rgba(255, 255, 255, 0.08);
+    --ar-line: rgba(255, 255, 255, 0.08);
+    --ar-text: #ededed;
+    --ar-muted: #a1a1aa;
+    --ar-cyan: #ededed;
+    --ar-blue: #a1a1aa;
+}
+
+html,
+body,
+html body .container {
+    background: var(--ar-bg) !important;
+    color: var(--ar-text) !important;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+body::before,
+#assistantView .core,
+#assistantView .core-icon,
+#assistantView .voice-wave,
+#assistantView .core-text::before,
+#assistantView .signature-strip,
+#assistantView .composer-signature {
+    display: none !important;
+}
+
+html body *,
+html body *::before,
+html body *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html body :is(.app-brand-mark svg, .app-brand-mark img, img, svg, .wave-bar) {
+    filter: none !important;
+}
+
+html body :is(.app-sidebar, header, #assistantView .main-panel, #assistantView .reference-rail, #assistantView .side) {
+    background: var(--ar-panel) !important;
+    border-color: var(--ar-edge) !important;
+}
+
+html body :is(#assistantView .assistant, #assistantView .quick-actions, .rail-card, .panel, .weather-card, .weather-detail, .city-intel-stat, #cityIntelligenceView .city-intel-grid > section, #cityIntelligenceView .city-intel-source-panel, #cityIntelligenceView .city-intel-event, #codingDebuggingView .coding-panel, .image-view-preview, .image-view-detail) {
+    background: var(--ar-raised) !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px !important;
+}
+
+html body :is(h1, h2, h3, h4, strong, .app-brand-copy strong, #viewTitle, .city-intel-title, .message-author, .rail-data-row strong, .rail-activity strong, .city-intel-stat-value, .city-intel-source-name) {
+    color: var(--ar-text) !important;
+}
+
+html body :is(p, small, time, dt, label, .app-brand-copy span, .header-meta, #headerRuntime, #headerClock, #focusViewButton, .nav-label, .rail-empty, .rail-data-row small, .rail-activity small, .rail-facts dt, .chat-empty-kicker, .settings-intro p, .image-view-heading p, .image-view-preview small, .image-view-detail p, .city-intel-caption, .city-intel-meta, .system-row span:first-child, .weather-condition) {
+    color: var(--ar-muted) !important;
+}
+
+html body :is(input, textarea, select, #commandInput) {
+    background: var(--ar-input) !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px !important;
+    color: var(--ar-text) !important;
+}
+
+html body :is(input::placeholder, textarea::placeholder, #commandInput::placeholder) {
+    color: var(--ar-muted) !important;
+    opacity: 1 !important;
+}
+
+html body .app-nav {
+    gap: 6px !important;
+}
+
+html body .app-nav-item {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--ar-muted) !important;
+    font-weight: 500 !important;
+}
+
+html body .app-nav-item:hover,
+html body .app-nav-item.active,
+html body .app-nav-item.selected {
+    background: var(--ar-raised) !important;
+    border-color: var(--ar-edge) !important;
+    color: var(--ar-text) !important;
+}
+
+html body .app-nav-item .nav-icon,
+html body .app-nav-item.active .nav-icon,
+html body .app-nav-item.selected .nav-icon {
+    color: var(--ar-muted) !important;
+}
+
+html body .app-brand,
+html body .rail-card-head,
+#cityIntelligenceView .city-intel-section-head,
+html body.settings-open #assistantView .settings-intro {
+    border-color: var(--ar-edge) !important;
+}
+
+html body .app-brand-mark {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+html body .app-brand-mark svg,
+html body .app-brand-mark img {
+    width: 28px !important;
+    height: 28px !important;
+}
+
+html body #assistantView .main-panel {
+    height: 72px !important;
+    min-height: 72px !important;
+    padding: 0 24px !important;
+}
+
+html body #assistantView .core-section,
+html body #assistantView .core-text {
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
+    padding-left: 0 !important;
+}
+
+html body #assistantView .core-text h2 {
+    color: var(--ar-text) !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+html body #assistantView .core-text p {
+    color: var(--ar-muted) !important;
+    font-size: 12px !important;
+}
+
+html body:not(.settings-open) #assistantView .assistant,
+html body.settings-open #assistantView .assistant {
+    position: relative !important;
+    background: var(--ar-panel) !important;
+    border-color: var(--ar-edge) !important;
+    border-radius: 8px !important;
+    margin: 0 20px 20px !important;
+}
+
+html body #assistantView #response {
+    padding: 28px clamp(24px, 4vw, 56px) !important;
+    gap: 18px !important;
+    background: transparent !important;
+}
+
+html body #assistantView #response .chat-message {
+    max-width: min(72ch, 78%) !important;
+    padding: 12px 14px !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px !important;
+    background: var(--ar-raised) !important;
+}
+
+html body #assistantView #response .user-message {
+    background: var(--ar-input) !important;
+}
+
+html body #assistantView #response .chat-message p {
+    color: var(--ar-text) !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+
+html body #assistantView #response .message-avatar {
+    background: var(--ar-raised) !important;
+    border-color: var(--ar-edge) !important;
+    color: var(--ar-muted) !important;
+}
+
+html body #assistantView .command-area {
+    width: calc(100% - 40px) !important;
+    min-height: 56px !important;
+    margin: 10px 20px 18px !important;
+    padding: 6px !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 16px !important;
+    background: var(--ar-raised) !important;
+}
+
+html body #assistantView #commandInput {
+    padding: 0 14px !important;
+    border-radius: 12px !important;
+}
+
+html body #assistantView .command-area button,
+html body :is(button, #cityRefreshButton, .image-view-detail button, #cityIntelligenceView .city-intel-controls button) {
+    border: 1px solid var(--ar-edge) !important;
+    background: var(--ar-input) !important;
+    color: var(--ar-text) !important;
+}
+
+html body #assistantView .command-area button:hover:not(:disabled),
+html body :is(button, #cityRefreshButton, .image-view-detail button, #cityIntelligenceView .city-intel-controls button):hover:not(:disabled) {
+    background: #2a2a2a !important;
+}
+
+html body #assistantView .reference-rail {
+    gap: 16px !important;
+    padding: 16px !important;
+}
+
+.rail-card {
+    background: var(--ar-raised) !important;
+    border-color: var(--ar-edge) !important;
+    border-radius: 8px !important;
+}
+
+.rail-card-head {
+    min-height: auto !important;
+    padding: 16px 16px 12px !important;
+    border-bottom: 1px solid var(--ar-edge) !important;
+}
+
+.rail-list,
+.rail-facts {
+    padding: 16px !important;
+}
+
+.rail-data-row,
+.rail-activity {
+    min-height: 48px !important;
+    gap: 12px !important;
+    padding: 10px 0 !important;
+    border-color: var(--ar-edge) !important;
+}
+
+.rail-facts {
+    gap: 12px !important;
+}
+
+html body.settings-open #assistantView .side {
+    gap: 16px !important;
+    padding: 24px !important;
+}
+
+html body.settings-open #assistantView .side > .panel,
+html body #cityIntelligenceView .city-intel-grid > section,
+html body #cityIntelligenceView .city-intel-source-panel,
+html body #codingDebuggingView .coding-panel,
+.image-view-preview,
+.image-view-detail {
+    padding: 20px !important;
+}
+
+html body #cityIntelligenceView,
+html body #codingDebuggingView,
+html body #imageAnalysisView {
+    background: var(--ar-bg) !important;
+    color: var(--ar-text) !important;
+}
+
+html body #cityIntelligenceView .city-intel-controls button[data-city-control="start"]:not(:disabled),
+html body #imageAnalysisView #imageViewChoose,
+html body #assistantView #sendButton {
+    background: #ededed !important;
+    border-color: #ededed !important;
+    color: #0b0b0b !important;
+}
+
+html body :is(.ready, [data-state="running"]) {
+    color: #86efac !important;
+}
+
+html body :is(.loading, .standby, [data-tone="warning"]) {
+    color: #fde68a !important;
+}
+
+html body :is([data-tone="error"], .error) {
+    color: #fca5a5 !important;
+}
+
+.chat-error-banner {
+    top: 14px !important;
+    left: 20px !important;
+    right: 20px !important;
+    padding: 10px 12px !important;
+    border: 1px solid rgba(153, 27, 27, 0.4) !important;
+    border-radius: 8px !important;
+    background: rgba(69, 10, 10, 0.4) !important;
+    color: #fca5a5 !important;
+    box-shadow: none !important;
+}
+
+.chat-error-banner button {
+    color: #fca5a5 !important;
+    text-decoration: none !important;
+}
+
+html body :is(:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, .app-nav-item:focus-visible) {
+    outline: 2px solid rgba(255, 255, 255, 0.28) !important;
+    outline-offset: 2px !important;
+}
+
+/* Home uses a card overview so it no longer mirrors Chat. */
+html body #assistantView .home-overview {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    display: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 20px 20px !important;
+    padding: 24px !important;
+    overflow: auto !important;
+    background: var(--ar-panel) !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px !important;
+}
+
+html body:not(.chat-open):not(.settings-open) #assistantView .home-overview {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 22px !important;
+}
+
+html body:not(.chat-open):not(.settings-open) #assistantView .assistant {
+    display: none !important;
+}
+
+.home-overview-head {
+    max-width: 680px;
+}
+
+.home-overview-head span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ar-muted) !important;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.home-overview-head h2 {
+    margin: 0;
+    color: var(--ar-text) !important;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.home-overview-head p {
+    margin: 12px 0 0;
+    color: var(--ar-muted) !important;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.home-snippet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-content: start;
+}
+
+.home-snippet-card {
+    display: grid;
+    grid-template-rows: auto minmax(44px, 1fr) auto;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    background: var(--ar-raised) !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px !important;
+}
+
+.home-snippet-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.home-snippet-title > span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    color: var(--ar-muted) !important;
+    background: var(--ar-input) !important;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px;
+}
+
+.home-snippet-title svg {
+    width: 17px;
+    height: 17px;
+}
+
+.home-snippet-title h3 {
+    margin: 0;
+    color: var(--ar-text) !important;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+.home-snippet-card p {
+    margin: 0;
+    color: var(--ar-muted) !important;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.home-snippet-card button {
+    justify-self: start;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid var(--ar-edge) !important;
+    border-radius: 8px;
+    background: var(--ar-input) !important;
+    color: var(--ar-text) !important;
+    font: 650 12px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.home-snippet-card button:hover {
+    background: #2a2a2a !important;
+}
+
+@media (max-width: 980px) {
+    .home-snippet-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Final shell alignment pass: shared nav tokens, flat chat canvas, and consistent muted type. */
+:root {
+    --ar-text: #f5f5f5;
+    --ar-muted: #a3a3a3;
+    --ar-subtle: #525252;
+}
+
+html body .app-brand {
+    grid-template-columns: 40px minmax(0, 1fr) 40px !important;
+    gap: 10px !important;
+}
+
+html body .app-brand-mark,
+html body .sidebar-toggle,
+html body .nav-icon {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+}
+
+html body .app-brand-mark {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+html body .sidebar-toggle,
+html body.sidebar-collapsed .sidebar-toggle {
+    position: static !important;
+    inset: auto !important;
+    justify-self: center !important;
+    padding: 0 !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--ar-muted) !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+}
+
+html body .sidebar-toggle:hover,
+html body .sidebar-toggle:focus-visible {
+    background: var(--ar-raised) !important;
+    border-color: var(--ar-edge) !important;
+    color: var(--ar-text) !important;
+}
+
+html body.sidebar-collapsed .app-brand {
+    display: grid !important;
+    grid-template-columns: 40px !important;
+    grid-auto-rows: 40px !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    gap: 8px !important;
+    height: auto !important;
+    min-height: 96px !important;
+}
+
+html body.sidebar-collapsed .app-nav {
+    align-items: center !important;
+}
+
+html body .app-nav-item {
+    flex: 0 0 40px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    border-radius: 8px !important;
+    gap: 10px !important;
+}
+
+html body.sidebar-collapsed .app-nav-item {
+    width: 40px !important;
+    flex: 0 0 40px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+}
+
+html body .app-nav .nav-icon svg,
+html body .app-nav .nav-icon img {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+html body .app-nav .nav-icon {
+    color: var(--ar-muted) !important;
+}
+
+html body .app-nav-item:hover .nav-icon,
+html body .app-nav-item.active .nav-icon,
+html body .app-nav-item.selected .nav-icon {
+    color: var(--ar-text) !important;
+}
+
+html body.chat-open #assistantView .assistant {
+    grid-row: 1 / 3 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+html body.chat-open #assistantView .reference-rail {
+    grid-row: 1 / 3 !important;
+}
+
+html body.chat-open #assistantView #response {
+    padding: 32px clamp(28px, 4vw, 64px) 22px !important;
+}
+
+html body.chat-open #assistantView .command-area {
+    width: calc(100% - 40px) !important;
+    margin: 0 20px 20px !important;
+}
+
+html body .chat-empty-kicker,
+html body #commandInput::placeholder,
+html body :is(input::placeholder, textarea::placeholder) {
+    color: var(--ar-muted) !important;
+    opacity: 1 !important;
+}
+
+html body :is(button:disabled, input:disabled, textarea:disabled, select:disabled, [aria-disabled="true"]) {
+    color: var(--ar-subtle) !important;
+}
